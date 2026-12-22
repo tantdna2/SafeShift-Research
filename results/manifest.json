@@ -7,17 +7,35 @@
   "thesis": "FINAL-RELEASE-R03",
   "thesis_sha256": "638db567abf24e5910dbe08a235eef360c15e3df0e8da5d4f08a7fda93325d53",
   "files_sha256": {
-    "assets/architecture.svg": "d7b064cae7c63da7185a5351b6605d23f0be7707526c6b32b89905c2aeddac21",
+    ".github/workflows/ci.yml": "9a20a724578fcd422d3b23e8d8ebc649e91952ffbfb7389c1981cbccad1390aa",
+    "CHANGELOG.md": "f32177e9a28e5d73c4394971b5b137d4317bea7e22e014385ed16613d0511ef7",
+    "CITATION.cff": "abcd1220e0dad91a5f562eca8966ba82e752e79bad02c9d5c316afa5a5fb7d76",
+    "README.md": "9377ea40c7cda59d2e300284ff6379f4261c8a9f795432dc357a557583d84b25",
+    "SECURITY.md": "2bac7e6deaa47140bd69ff375c8370db338cd48477a8ad062f3f97866f9c2f70",
+    "assets/architecture.svg": "92bae0d71fa5dae2b93e4c2dbc19aacd9a05e1f1b5b181fe1651da06543d2d38",
     "assets/banner.svg": "db1e087e943df2d8f3b0a6d0d76035c0c63e5189018ba83dafb633a7488916a5",
     "assets/figures/capture.svg": "d710bbd7d765734d5a84ee2cf0067a488dc687c24040c87bb97a12e48decd326",
     "assets/logo.svg": "4a4a796cad0a6440d6d84da558a5ce20225d2a8e2754fb5ba74f0f935c8171ff",
     "assets/studio/overview.png": "12266d55f8c3ef83c82b1a7d44cabe2432eb76b0890771a7e5cf1be4631e7e1b",
     "assets/studio/queue.png": "408d0d892ba92683fffb30a1189c0df2f0627a32fdf2b839b03daba7f6956b19",
-    "results/benchmark/manifest.json": "ec529f7d81eff9141b12d80b6445dcc3b757118d9fd55beb677ec1030d053cf1",
+    "docs/dataset.md": "419b757b915029f9e58e4123ef783561f8f65d8d9ddc98586a75ee72abdde9ac",
+    "docs/experiments.md": "89516e6059de34f0855dca65892de14542092d21804bce4117d23294a6e498e2",
+    "docs/installation.md": "92a6a2f5585621433c0b42d00ed4d6cbf306e1db8452cb0141a62cc6b497dce2",
+    "docs/limitations.md": "af1b445d0f1a4a3111e9e38cfaf92030343b805471bc20f009caf9565177aa77",
+    "docs/methodology.md": "f34db3333b02d3d1d74fc9219334bfb9f34ffe89af1c35a12a0ebfb007ff436b",
+    "docs/provenance.md": "b0c3b1e3fa435ed3bec9b32c354851ad732b2fd791ad09dab012d0b499dc237e",
+    "docs/reproducibility.md": "aab22ecb2ccabdbbfb98c1e45fa08646812f2b411f95550fca83a44d3442cc8a",
+    "docs/studio.md": "c8aaf9c96467164d604a64b7a9a9baf5080424204c7d6e2b00a7cf456f9c1ab2",
+    "examples/unified_queue.py": "ab605aa49023483aa7fd024c1fe34d251e06b9098ee6f97a0d7a87a3ba6d2cd5",
+    "notebooks/README.md": "1ad0d8ebb837e80324f970aeb3747bb88f2a3089750667893f73b3290c508821",
+    "pyproject.toml": "6c7e36b0523ed1acf93c86d63522f505d5050b60e4b0f4a513ce8b75c1e65eff",
+    "results/benchmark/manifest.json": "b847d26a95d22301d7179ebeb544c72b6f6354210f81a6784271abc2ba716e78",
     "results/claims.csv": "fadf05504b0c68c4287c950e6aaa9bb4639b570b8115cd6a7824237f16ebea61",
-    "results/ct1/manifest.json": "7f65969ce06765123f064065591297447bf3806f3360412989796ccd08bb7e27",
+    "results/ct1/manifest.json": "729222c3ba7e1f2ef21c1c3e4a0296c20463b2384f46c06be8e7cf579f18e255",
     "results/ct2/manifest.json": "e4460d72d1dbbc9f7747c5783569f9819af5a5b0ade5b2233a975521a6551995",
-    "results/ct3/manifest.json": "a347b4becd1602f80975d05a4302d83ee154dc30026a473cc78c485de70141b7"
+    "results/ct3/manifest.json": "a347b4becd1602f80975d05a4302d83ee154dc30026a473cc78c485de70141b7",
+    "scripts/render_capture.py": "8595355fc8f84ab355b1cdc3403b905d44d89347e2516362c7438438a5ca4c06",
+    "thesis/README.md": "d811450af655de598dacd30b744470bf344f69ad2451d574b60d6fef858a44af"
   },
   "inherited": [
     {
@@ -315,5 +333,6 @@
       "upstream_sha256": "25cc8ffee8e1a9e41701a5c1d9bb80b843183c81c795f789a72190595bf5ade3",
       "local_sha256": "25cc8ffee8e1a9e41701a5c1d9bb80b843183c81c795f789a72190595bf5ade3"
     }
-  ]
+  ],
+  "version": "0.1.0rc2"
 }

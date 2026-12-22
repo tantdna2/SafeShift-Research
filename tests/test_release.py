@@ -22,6 +22,27 @@ class ReleaseTests(unittest.TestCase):
             with self.subTest(key=key), self.assertRaises(ValueError):
                 checks.check_budget({**row, key: value})
 
+    def test_ct1_drift_rejected(self):
+        text = (ROOT / "README.md").read_text("utf-8")
+        for field, value in (("level01_correct", "8"), ("false_safe", "0")):
+            rows = checks.records("ct1/outcomes.csv")
+            rows[0][field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                checks.check_ct1(text, rows)
+        with self.assertRaises(ValueError):
+            checks.check_ct1(text.replace("73 auxiliary", "72 auxiliary"),
+                             checks.records("ct1/outcomes.csv"))
+
+    def test_nested_seed_counts(self):
+        row = checks.records("ct2/budgets.csv")[0]
+        row["severe_per_seed"] = ",".join(["1"] + ["0"] * 19)
+        row["severe_captured_mean"] = "0.05"
+        row["severe_captured_max"] = "1"
+        row["all_fs_per_seed"] = ",".join(["0"] + ["1"] * 19)
+        row["all_fs_captured_mean"] = "0.95"
+        with self.assertRaisesRegex(ValueError, "severe subset"):
+            checks.check_budget(row)
+
     def test_synthetic_h2(self):
         result = example()
         self.assertEqual(result["queried"], ["B", "F", "D"])

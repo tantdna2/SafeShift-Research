@@ -12,6 +12,8 @@
 
 The benchmark decision `OWNER_ACCEPTED_FULL_TRAIN_BENCHMARK_RESULTS` and the separate `OFFICIAL_REPORT_NOT_EXECUTED_CLOSED_BY_OWNER` state refer to different actions. The historic benchmark config still marks cross-series score compatibility unverified. Later evidence supports unified ranking only for the audited Qwen3 Composite cohort. Historical CT2-M1 code remains a dependency. Its previous scientific estimates are excluded.
 
+The CT1 results document is dated 6 December 2026. Its text records formal Owner closure on 7 December. The CT1 manifest distinguishes the two dates.
+
 Each group manifest records source document digests relative to the upstream commit and hashes relative to the group for its CSVs. CT2 also records the private handoff's input tables, locked result and receipt. JSON paths are locators within that result. AUROC omits historical comparisons. Budget rows join the core grid to the seed table by policy and caps. CSV hashes refer to UTF-8 file bytes. The manifest checks consistency, not source authenticity by itself.
 
 ## Packaging differences

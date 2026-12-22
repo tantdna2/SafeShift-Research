@@ -14,7 +14,7 @@ A larger value raises priority. The [lineage decision](https://github.com/tantdn
 
 ## Spend calls, then allocate slots
 
-1. Count one focal call for each of the 3,763 records. Admit only focal Level04 predictions to the eligible set. Model-call cap M includes the focal calls.
+1. Count one focal call for each of the 3,763 records. Admit only focal Level04 predictions to the eligible set. Model-call cap M includes the focal calls. The reported costs count calls to the models represented by the stored predictions. Retrospective selection uses sealed inputs without invoking models.
 2. The hash comparator samples by seeded order. Unified H2 prioritizes eligible cases by descending unified HNLO. Both request InternVL opinions within the remaining budget and use severity in the review ranking. H3 can spend additional calls on MiniCPM after qualifying InternVL alarms and prioritize consensus. Its actual cost can fall below the cap.
 3. Rank flags and fill remaining capacity according to the policy, retaining deterministic tie handling. Seal the queue with at most K selections. Record actual calls and queue length separately. Queued cases are candidates for review.
 4. Only after sealing, join ground truth for scoring. Count severe false-safes selected out of 14 and all false-safes selected out of 38. Neither the focal labels nor ground truth changes.

@@ -1,5 +1,11 @@
 # Changes
 
+## 0.1.0rc2 · local review
+
+- Separated selection, retrospective scoring and unmeasured human decisions in the diagram.
+- Expanded the prompt comparisons, acquisition budgets, audit guidance and Windows setup.
+- Added consistency checks for the released claims and metadata.
+
 ## 0.1.0rc1 · local review
 
 - Selected a CPU-only subset of the scientific source and packaged the existing safeshift namespace.
