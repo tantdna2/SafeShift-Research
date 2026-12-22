@@ -31,7 +31,7 @@ The isolated build may fetch setuptools and wheel. A successful import exits sil
 .\.venv\Scripts\python.exe -B -m unittest discover -s tests -v
 ```
 
-Four tests require a withheld TRAIN anchor and one uses upstream history. These skips are expected. A missing Node.js executable can cause further skips. The [CI workflow](../.github/workflows/ci.yml) describes the Windows job. Hosted execution is pending.
+Four tests require a withheld TRAIN anchor and one uses upstream history. These skips are expected. A missing Node.js executable can cause further skips. The [CI workflow](../.github/workflows/ci.yml) runs these checks on a GitHub-hosted Windows runner.
 
 If Python cannot find `scripts` or `examples`, check that the current directory contains those directories. A ZIP has no Git metadata. Use the aggregate verifier in a ZIP and a Git checkout for repository-dependent tests.
 

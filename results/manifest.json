@@ -8,11 +8,11 @@
   "thesis_sha256": "638db567abf24e5910dbe08a235eef360c15e3df0e8da5d4f08a7fda93325d53",
   "files_sha256": {
     ".github/workflows/ci.yml": "9a20a724578fcd422d3b23e8d8ebc649e91952ffbfb7389c1981cbccad1390aa",
-    "CHANGELOG.md": "0cd019b392901caf9b15d3811ab771fb60c7bfbe75b68f8464095a8cfaae3e11",
+    "CHANGELOG.md": "44c59773bc98311cdfd7acfe6ddde6430636ebf292f433874f8f0d1cd86423d4",
     "CITATION.cff": "838497da734eb66c7e86878c75a9df8cac1a294eab28da508fe7f32caabbb59c",
     "COPYRIGHT.md": "dabd71887fd100742e3dd0e27cf30a3ea092b457b37ca3aac9722d9dc45249a9",
-    "README.md": "50c4a00498297ad15950e6f864e3290f94b2b893ffbd57102c140c83095a551d",
-    "SECURITY.md": "2bac7e6deaa47140bd69ff375c8370db338cd48477a8ad062f3f97866f9c2f70",
+    "README.md": "b989ba559ecf9c5cea46959b8e911e50292032b626dec5fd8f19b257292fd025",
+    "SECURITY.md": "4612cddad6d58e37ba76be0389e99341d758d4c977a01216a43ba87c13448fde",
     "assets/architecture.svg": "b21a8bf82bec5b745695b4d7a5a33b2efd5fe8ce76acea168aa6d0c079ee593a",
     "assets/banner.svg": "db1e087e943df2d8f3b0a6d0d76035c0c63e5189018ba83dafb633a7488916a5",
     "assets/figures/capture.svg": "d710bbd7d765734d5a84ee2cf0067a488dc687c24040c87bb97a12e48decd326",
@@ -21,7 +21,7 @@
     "assets/studio/queue.png": "408d0d892ba92683fffb30a1189c0df2f0627a32fdf2b839b03daba7f6956b19",
     "docs/dataset.md": "419b757b915029f9e58e4123ef783561f8f65d8d9ddc98586a75ee72abdde9ac",
     "docs/experiments.md": "89516e6059de34f0855dca65892de14542092d21804bce4117d23294a6e498e2",
-    "docs/installation.md": "92a6a2f5585621433c0b42d00ed4d6cbf306e1db8452cb0141a62cc6b497dce2",
+    "docs/installation.md": "3cbdab7c20e0948a2b71af540d99c517257f0fbabf346b01c9993feb81b84a42",
     "docs/limitations.md": "af1b445d0f1a4a3111e9e38cfaf92030343b805471bc20f009caf9565177aa77",
     "docs/methodology.md": "f34db3333b02d3d1d74fc9219334bfb9f34ffe89af1c35a12a0ebfb007ff436b",
     "docs/provenance.md": "b0c3b1e3fa435ed3bec9b32c354851ad732b2fd791ad09dab012d0b499dc237e",
@@ -36,7 +36,7 @@
     "results/ct2/manifest.json": "e4460d72d1dbbc9f7747c5783569f9819af5a5b0ade5b2233a975521a6551995",
     "results/ct3/manifest.json": "a347b4becd1602f80975d05a4302d83ee154dc30026a473cc78c485de70141b7",
     "scripts/render_capture.py": "8595355fc8f84ab355b1cdc3403b905d44d89347e2516362c7438438a5ca4c06",
-    "thesis/README.md": "d811450af655de598dacd30b744470bf344f69ad2451d574b60d6fef858a44af"
+    "thesis/README.md": "3498def402ec788269ef2f73b48fedabf9176ab425fc9254c4e7b58a3dfca158"
   },
   "inherited": [
     {

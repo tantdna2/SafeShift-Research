@@ -104,6 +104,6 @@ The example queries B, F and D, then seals F and B for review (9 calls, 2 slots)
 
 ## Citation and status
 
-*SafeShift: Coordinating Vision–Language Models for Screening Missed Hazards in Industrial Inspection Images*. See the [thesis record](thesis/README.md) and [software citation draft](CITATION.cff). Record the local commit and version with any comparison. Attribution and licensing await approval. This candidate contains no dataset, model weights or thesis PDF.
+*SafeShift: Coordinating Vision–Language Models for Screening Missed Hazards in Industrial Inspection Images*. See the [thesis record](thesis/README.md) and [citation metadata](CITATION.cff). For comparisons, record the commit and version. SafeShift Research 0.1.0 excludes the dataset, model weights and thesis PDF.
 
 [Changes](CHANGELOG.md) · [Security](SECURITY.md) · [Research limitations](docs/limitations.md)
