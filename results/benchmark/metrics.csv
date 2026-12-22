@@ -1,0 +1,5 @@
+product,n,valid,correct,hazards,false_safe,severe,severe_false_safe,normal,false_alarm,role
+Qwen3 Composite V1,3763,3763,2932,749,38,490,14,3014,443,focal
+InternVL3.5 Grammar V2,3763,3763,1765,749,20,490,4,3014,1532,peer
+MiniCPM Normalization V1,3763,3763,3053,749,272,490,147,3014,160,peer
+MiniCPM strict C1,3763,3558,2848,749,272,490,147,3014,160,sensitivity

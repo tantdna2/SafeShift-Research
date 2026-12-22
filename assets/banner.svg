@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="318" viewBox="0 0 1200 318" role="img" aria-labelledby="title desc">
+<title id="title">SafeShift</title><desc id="desc">A review queue beside a schematic industrial skyline. Conceptual illustration.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2=".3"><stop stop-color="#0c1c33"/><stop offset="1" stop-color="#103e48"/></linearGradient>
+ <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#69c5c8" opacity=".28"/></pattern>
+</defs>
+<rect width="1200" height="318" rx="19" fill="url(#bg)"/>
+<rect x="593" width="588" height="318" fill="url(#grid)"/>
+<g font-family="Segoe UI,Arial,sans-serif">
+<g transform="translate(55 42)"><path d="M22 0L42 7V20Q42 36 22 46Q2 36 2 20V7Z" fill="none" stroke="#62e5c7" stroke-width="3"/><path d="M12 23L18 29L32 14" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="14" r="4" fill="#ffbd65"/></g>
+<text x="115" y="73" font-size="18" letter-spacing="3" font-weight="600" fill="#81ebd4">INDUSTRIAL INSPECTION</text>
+<text x="51" y="179" fill="white" font-size="93" font-weight="700" letter-spacing="-4">Safe<tspan fill="#70e5cb">Shift</tspan></text>
+<text x="57" y="232" fill="#e4f0fc" font-size="27">Screening missed hazards under</text><text x="57" y="268" fill="#e4f0fc" font-size="27">model-call and review budgets</text>
+</g>
+<g stroke="#6cacb6" stroke-width="2.5" fill="none" stroke-linejoin="round">
+<path d="M583 266H1157M619 266V188L681 151V188L744 151V266M637 211H658V233H637ZM683 211H704V233H683ZM770 266L777 85H807L814 266M777 103H807M776 121H808M832 266V160Q864 131 896 160V266M832 167H896M832 228H896M852 266V186H876V266M794 85V62H875V88M911 266V108H928V266"/>
+<path d="M603 266V86H706V172M658 86V62H678V86M601 86L641 126L681 86" opacity=".48"/>
+</g>
+<circle cx="698" cy="167" r="43" fill="#ffbd65" opacity=".1"/><circle cx="698" cy="167" r="29" stroke="#ffbd65" stroke-width="2" fill="none" stroke-dasharray="4 5"/><circle cx="698" cy="167" r="8" fill="#ffbd65"/>
+<path d="M727 167H950" fill="none" stroke="#ffbd65" stroke-width="3" stroke-dasharray="6 7"/><path d="M940 158L953 167L940 176" fill="none" stroke="#ffbd65" stroke-width="3"/>
+<g transform="translate(968 57)"><rect width="180" height="190" rx="13" fill="#112a40" stroke="#6ebfaf" stroke-width="2"/>
+<path d="M29 29H151M53 69H147M53 112H133M53 155H114" stroke="#d0f2f2" stroke-linecap="round" stroke-width="7"/>
+<circle cx="29" cy="69" r="8" fill="#ffbd65"/><circle cx="29" cy="112" r="8" fill="#72e4c7"/><circle cx="29" cy="155" r="8" fill="#72e4c7"/></g></svg>

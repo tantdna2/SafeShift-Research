@@ -1,0 +1,1834 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; img-src data:; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;sha256-YAu5htu7OtaV1IN61kaSLM+rfkMs9wX0Jva0hq56usU=&#x27;; connect-src &#x27;none&#x27;;">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafeShift Studio · Bàn thẩm định an toàn đa mô hình</title><style>
+:root {
+  /* Primitive palette, type and spacing */
+  --white: #fff; --slate-25: #f4f7fb; --slate-50: #eef2f8; --slate-200: #dce4ef;
+  --slate-300: #c5cfdd; --slate-400: #77879f; --slate-600: #4b5c74; --slate-750: #243650;
+  --slate-850: #162239; --navy-900: #0f172a; --midnight-950: #080d16; --midnight-900: #111827;
+  --teal-100: #d6f8ef; --teal-300: #83e2cd; --teal-700: #006552; --teal-900: #10463f;
+  --blue-100: #e7f0ff; --blue-300: #abcbff; --blue-700: #234e96; --blue-900: #162945;
+  --red-100: #ffe8ed; --red-300: #ffaabc; --red-700: #9c1744; --red-900: #461b2c;
+  --amber-100: #fff1d5; --amber-300: #ffda8a; --amber-800: #744307; --amber-900: #392b15;
+  --focus-blue: #1459c4; --midnight-focus: #86b9ff; --backdrop: rgb(8 13 22 / 74%);
+  --soft-shadow: 0 2px 9px rgb(15 23 42 / 6%);
+  --s1: .25rem; --s2: .5rem; --s3: .75rem; --s4: 1rem; --s5: 1.25rem; --s6: 1.5rem;
+  --r1: .5rem; --r2: .75rem; --r3: 1rem; --pill: 999px;
+  --sans: "Segoe UI", system-ui, sans-serif; --mono: Consolas, ui-monospace, monospace;
+  --xs: .75rem; --sm: .8125rem; --base: .875rem; --md: 1.0625rem; --lg: 1.4375rem;
+}
+.shell {
+  /* Semantic roles */
+  --canvas: var(--slate-25); --surface: var(--white); --subtle: var(--slate-50);
+  --ink: var(--navy-900); --muted: var(--slate-600); --line: var(--slate-200);
+  --control-edge: var(--slate-400); --focus: var(--focus-blue);
+  --action: var(--teal-700); --on-action: var(--white); --selected: var(--teal-100);
+  --integrity-fg: var(--teal-700); --integrity-bg: var(--teal-100);
+  --danger-fg: var(--red-700); --danger-bg: var(--red-100);
+  --warning-fg: var(--amber-800); --warning-bg: var(--amber-100);
+  --neutral-fg: var(--slate-600); --neutral-bg: var(--slate-50);
+  --info-fg: var(--blue-700); --info-bg: var(--blue-100);
+  --rail-bg: var(--navy-900); --rail-fg: var(--white); --rail-muted: var(--blue-300);
+  --rail-active: var(--slate-750); --hero-start: var(--slate-850); --hero-end: var(--teal-900);
+  --hero-fg: var(--white); --hero-secondary: var(--teal-100);
+  /* Component roles */
+  --panel-bg: var(--surface); --panel-edge: var(--line); --panel-shadow: var(--soft-shadow);
+  --button-bg: var(--surface); --button-edge: var(--control-edge); --badge-radius: var(--pill);
+  --chart-track: var(--subtle); --human-zone-bg: var(--info-bg); --human-zone-edge: var(--info-fg);
+  --table-row-hover: var(--subtle); --rail-width: 228px; --content-scale: 1;
+  color-scheme: light; background: var(--canvas); color: var(--ink);
+  min-height: 100vh; display: grid; grid-template-columns: var(--rail-width) minmax(0, 1fr);
+  font: calc(var(--base) * var(--content-scale))/1.48 var(--sans);
+}
+.contrast-toggle:checked + .shell {
+  --canvas: var(--midnight-950); --surface: var(--midnight-900); --subtle: var(--slate-850);
+  --ink: var(--white); --muted: var(--blue-300); --line: var(--slate-750);
+  --control-edge: var(--slate-400); --focus: var(--midnight-focus);
+  --action: var(--teal-300); --on-action: var(--midnight-950); --selected: var(--teal-900);
+  --integrity-fg: var(--teal-300); --integrity-bg: var(--teal-900);
+  --danger-fg: var(--red-300); --danger-bg: var(--red-900);
+  --warning-fg: var(--amber-300); --warning-bg: var(--amber-900);
+  --neutral-fg: var(--slate-300); --neutral-bg: var(--slate-850);
+  --info-fg: var(--blue-300); --info-bg: var(--blue-900); --rail-bg: var(--midnight-950);
+  --panel-shadow: none; --content-scale: 1.06; color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+body:has(dialog[open]) { overflow: hidden; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: calc(var(--lg) * var(--content-scale)); line-height: 1.15; letter-spacing: -.02em; }
+h2 { font-size: calc(var(--md) * var(--content-scale)); line-height: 1.3; }
+h3 { font-size: 1em; line-height: 1.32; }
+small, .muted { color: var(--muted); }
+small { font-size: var(--sm); }
+code, .numeric, .tech-code { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+code { font-size: var(--xs); overflow-wrap: anywhere; }
+.count, .tab-count, .review-status { display: inline-flex; align-items: center; gap: var(--s1); }
+.review-status .icon { width: .75rem; height: .75rem; color: var(--info-fg); }
+.stream-rank { font-variant-numeric: tabular-nums; }
+.icon { width: 1rem; height: 1rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75;
+  stroke-linecap: round; stroke-linejoin: round; }
+.rail {
+  background: var(--rail-bg); color: var(--rail-fg); height: 100dvh; position: sticky; top: 0;
+  display: flex; flex-direction: column; gap: var(--s6); padding: var(--s5) var(--s3); min-width: 0;
+  border-inline-end: 1px solid var(--rail-active); font-size: var(--base);
+  --focus: var(--midnight-focus);
+}
+.brand { display: flex; align-items: center; gap: .375rem; }
+#brand-icon { display: grid; place-items: center; width: 2.375rem; height: 2.375rem; flex: none;
+  border-radius: var(--r2); background: var(--rail-active); color: var(--teal-300); }
+#brand-icon .icon { width: 1.65rem; height: 1.65rem; }
+.brand-text { display: grid; line-height: 1.23; }
+.brand-text strong { font-size: 1.375rem; letter-spacing: -.035em; }
+.brand-text small { color: var(--rail-muted); font-size: .65rem; }
+#nav, .rail-tools { display: grid; gap: var(--s1); }
+.rail-tools { margin-top: auto; }
+.rail :is(.workspace-tab, .rail-tools button) {
+  border-color: transparent; color: var(--rail-fg); background: transparent; white-space: nowrap;
+  min-height: 2.5rem; padding-inline: var(--s2); gap: var(--s2);
+}
+.rail button:hover:not(:disabled), .rail button:is([aria-selected="true"], [aria-pressed="true"]) {
+  background: var(--rail-active); border-color: var(--rail-active);
+}
+.rail button[aria-selected="true"] { box-shadow: inset 3px 0 var(--teal-300); font-weight: 700; }
+.tab-count { margin-inline-start: auto; padding: .125rem .375rem; border-radius: var(--pill);
+  background: var(--rail-active); color: var(--rail-fg); font-size: .6875rem;
+  display: inline-flex; align-items: center; gap: var(--s1); white-space: nowrap; }
+.tab-count .icon { width: .6875rem; height: .6875rem; color: var(--teal-300); }
+.studio-canvas { min-width: 0; }
+.topbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+  gap: var(--s2) var(--s4); padding: var(--s3) var(--s5); border-bottom: 1px solid var(--line);
+  background: var(--panel-bg); }
+.top-context { display: grid; gap: var(--s1); min-width: 0; }
+.top-actions, .modes { display: flex; flex-wrap: wrap; gap: var(--s1); align-items: center; }
+.top-actions { justify-content: end; }
+@media (min-width: 1240px) {
+  .topbar { padding-block: .625rem; }
+  .top-context { grid-template-columns: max-content minmax(0, 1fr); align-items: center; }
+  .top-context .modes { display: contents; }
+  .top-context .mode-runtime { grid-column: 2; grid-row: 1; justify-self: start; }
+  .top-context .mode-data { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
+  .top-actions { flex-wrap: nowrap; }
+  .top-actions button { white-space: nowrap; }
+}
+@media (max-width: 1239px) {
+  .top-actions { max-width: 31rem; }
+}
+.mode-pill { padding: .1rem var(--s2); border-radius: var(--r1); background: var(--subtle);
+  color: var(--muted); font-size: .6875rem; font-weight: 650; }
+.mode-data { background: var(--warning-bg); color: var(--warning-fg); }
+.integrity-status { background: var(--integrity-bg); border-color: var(--integrity-fg); color: var(--integrity-fg); }
+main { padding: var(--s4) var(--s5) var(--s6); }
+.panel { min-width: 0; padding: var(--s3) var(--s4); border: 1px solid var(--panel-edge);
+  border-radius: var(--r3); background: var(--panel-bg); box-shadow: var(--panel-shadow); }
+.panel > h2 { margin-bottom: var(--s2); }
+.stack, .layout, .overview-grid { display: grid; gap: var(--s3); min-width: 0; align-content: start; }
+.stack > h2 { margin-bottom: 0; }
+.controls { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s1) var(--s2); min-width: 0; }
+.between { justify-content: space-between; }
+button, input, select { font: inherit; color: inherit; min-width: 0; max-width: 100%;
+  border: 1px solid var(--button-edge); border-radius: var(--r1); background: var(--button-bg);
+  min-height: 1.875rem; padding: .25rem var(--s2); }
+button, select, summary { cursor: pointer; }
+button { display: inline-flex; align-items: center; gap: var(--s1); font-size: .92em;
+  transition: background-color 140ms ease; }
+button:hover:not(:disabled) { background: var(--selected); }
+button:active:not(:disabled) { box-shadow: inset 0 0 0 2px currentColor; }
+button:disabled { color: var(--muted); background: var(--subtle); cursor: default; }
+.primary { background: var(--action); color: var(--on-action); border-color: var(--action); font-weight: 700; }
+.primary:hover:not(:disabled) { background: var(--action); text-decoration: underline; }
+.chip[aria-pressed="true"], .view-toggle[aria-pressed="true"] { background: var(--selected);
+  border-color: var(--action); font-weight: 700; }
+:focus-visible { outline: 2.5px solid var(--focus); outline-offset: 2px; }
+.tag, .badge, .peer { display: inline-flex; align-items: center; gap: .25rem; white-space: nowrap;
+  border-radius: var(--badge-radius); padding: 0 .4rem; color: var(--info-fg); background: var(--info-bg);
+  font-size: var(--xs); line-height: 1.6; }
+.tag.verified { color: var(--integrity-fg); background: var(--integrity-bg); }
+.tag.unavailable { color: var(--neutral-fg); background: var(--neutral-bg); }
+.tag.conflict, .screening.danger { color: var(--danger-fg); background: var(--danger-bg); }
+.screening.warning { color: var(--warning-fg); background: var(--warning-bg); }
+.screening.neutral, .screening.unqueried { color: var(--neutral-fg); background: var(--neutral-bg); }
+.screening.unqueried { outline: 1px dashed var(--control-edge); outline-offset: -1px; }
+.tech-code { display: none; color: var(--muted); font-size: var(--xs); overflow-wrap: anywhere; }
+.show-tech .tech-code { display: inline; }
+.screening .tech-code { color: inherit; }
+.studio-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+  background: linear-gradient(115deg, var(--hero-start), var(--hero-end)); color: var(--hero-fg);
+  padding: var(--s5); border-radius: var(--r3); gap: var(--s4); --focus: var(--midnight-focus); }
+.hero-copy { display: grid; gap: var(--s2); }
+.hero-copy h2 { font-size: calc(1.875rem * var(--content-scale)); max-width: 29ch;
+  line-height: 1.15; letter-spacing: -.03em; }
+.hero-copy p { max-width: 70ch; color: var(--hero-secondary); }
+.hero-actions { display: grid; justify-items: stretch; gap: var(--s1); }
+.hero-actions button { justify-content: center; }
+.hero-actions .primary, .hero-actions .primary:hover { background: var(--teal-300);
+  color: var(--midnight-950); border-color: var(--teal-300); }
+.hero-secondary, .hero-link { background: transparent; color: var(--hero-fg); border-color: var(--control-edge); }
+.hero-link { border-color: transparent; text-decoration: underline; }
+.hero-actions :is(.hero-secondary, .hero-link):hover { background: var(--rail-active); }
+.studio-flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; margin: 0;
+  padding: var(--s2) var(--s3); gap: var(--s3); border: 1px solid var(--panel-edge);
+  border-radius: var(--r3); background: var(--panel-bg); box-shadow: var(--panel-shadow); }
+.studio-flow li { display: flex; align-items: center; gap: var(--s2); min-width: 0; }
+.studio-flow li + li { border-inline-start: 1px solid var(--line); padding-inline-start: var(--s3); }
+.studio-flow li > div { display: grid; }
+.studio-flow h3 { color: var(--muted); font-size: var(--sm); }
+.studio-flow h3 .tech-code { margin-inline-start: .4rem; }
+.studio-flow strong { font-size: 1.12em; }
+.studio-flow svg { width: 3.15rem; min-width: 2.4rem; flex: none; margin-inline-start: auto; }
+.step-number { width: 1.625rem; height: 1.625rem; display: grid; place-items: center; flex: none;
+  font-weight: 700; color: var(--action); background: var(--selected); border-radius: var(--pill); }
+.priority-grid { grid-template-columns: minmax(16rem, .78fr) minmax(0, 1.62fr); }
+.analysis-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.donut-box { display: grid; grid-template-columns: minmax(4.5rem, .72fr) minmax(0, 1.28fr);
+  align-items: center; gap: var(--s2); }
+.priority-donut { width: 100%; max-width: 9rem; justify-self: center; }
+.ring-track { stroke: var(--chart-track); }
+.ring-segment.danger { stroke: var(--danger-fg); }
+.ring-segment.warning { stroke: var(--warning-fg); }
+.ring-segment.neutral { stroke: var(--neutral-fg); }
+.ring-segment.progress { stroke: var(--action); }
+.ring-value, .graph-label { fill: var(--ink); font-weight: 720; }
+.ring-value { font-size: 30px; }
+.ring-caption { fill: var(--muted); font-size: 12px; }
+.donut-legend { display: grid; gap: var(--s1); }
+.donut-filter { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--s1);
+  text-align: start; border-color: transparent; background: var(--subtle); padding: .25rem;
+  line-height: 1.24; width: 100%; font-size: var(--xs); }
+.donut-filter .count { white-space: nowrap; }
+.donut-filter .badge { padding-inline: .25rem; }
+.matrix-footer { margin-top: var(--s2); }
+.text-action, .case-link { color: var(--info-fg); background: transparent; font-weight: 650; border-color: transparent; }
+.case-link { white-space: nowrap; padding-inline: var(--s1); }
+#consensus-matrix th:last-child { white-space: normal; }
+#consensus-matrix tbody tr { cursor: pointer; }
+#consensus-matrix :is(th, td) { padding: .25rem; }
+#consensus-matrix .badge { padding-inline: .25rem; }
+.show-tech #consensus-matrix .tech-code { display: none; }
+.chart { display: block; width: 100%; height: .65rem; }
+.chart .track { fill: var(--chart-track); }
+.fill { fill: var(--series); }
+.chart pattern path { stroke: var(--surface); stroke-width: 2; fill: none; }
+.series-0 { --series: var(--action); }
+.series-1 { --series: var(--info-fg); }
+.series-2 { --series: var(--warning-fg); }
+.series-3 { --series: var(--control-edge); }
+.series-overload { --series: var(--danger-fg); }
+.swatch { flex: none; vertical-align: middle; fill: currentColor; }
+.legend .swatch { color: var(--series); }
+.swatch .hollow { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s1) var(--s2);
+  font-size: var(--xs); list-style: none; padding: 0; margin: 0; }
+.reason-columns, .capacity-gauge { display: block; width: 100%; }
+.capacity-gauge .gauge-bar { width: 452px; height: 20px; }
+.graph-label { font-size: 15px; }
+.column-hit { fill: transparent; cursor: pointer; }
+.graph-grid { stroke: var(--line); }
+.threshold { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 3 2; }
+.reason-buttons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s1); }
+.reason-filter { justify-content: center; font-size: var(--xs); padding: .25rem; }
+.capture-note { display: block; margin-top: var(--s2); }
+.table-scroll { overflow-x: auto; max-width: 100%; }
+table { width: 100%; border-collapse: separate; border-spacing: 0; text-align: left; font-size: var(--sm); }
+th, td { padding: var(--s2); border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { background: var(--subtle); color: var(--muted); white-space: nowrap; }
+th:first-child { border-radius: var(--r1) 0 0 0; }
+th:last-child { border-radius: 0 var(--r1) 0 0; }
+th button { min-height: 1.625rem; border-color: transparent; background: transparent; }
+.queue-table table { min-width: 50rem; }
+.queue-table :is(th, td) { padding-inline: var(--s1); }
+.queue-table .screening { padding-inline: .25rem; }
+.queue-table tbody tr { cursor: pointer; }
+.queue-table tr[aria-selected="true"] { background: var(--selected); }
+tbody tr:hover { background: var(--table-row-hover); }
+.events-table table { table-layout: fixed; min-width: 48rem; }
+.events-table th:first-child { width: 6%; }
+.events-table th:nth-child(2) { width: 14%; }
+.events-table th:nth-child(3) { width: 24%; }
+.events-table th:nth-child(4) { width: 18%; }
+.events-table th:nth-child(5) { width: 18%; }
+.events-table th { white-space: normal; }
+.events-table :is(th, td) { padding-inline: var(--s2); }
+.events-table td { vertical-align: top; overflow-wrap: anywhere; }
+.event-case { display: grid; gap: var(--s1); }
+.event-case summary { font-family: var(--mono); font-size: var(--xs); }
+.event-links { grid-template-columns: minmax(0, 1fr); }
+.event-links dt { color: var(--muted); font-size: var(--xs); }
+.search { flex: 1 1 14rem; }
+input::placeholder { color: var(--muted); opacity: 1; }
+.filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: var(--s2); }
+label { display: grid; gap: var(--s1); font-weight: 600; }
+.queue-tools { gap: var(--s2); }
+.filter-indicator { color: var(--info-fg); background: var(--info-bg); border-radius: var(--r1); padding: 0 var(--s1); }
+.layout { grid-template-columns: minmax(18rem, 22rem) minmax(0, 1fr); align-items: start; }
+.layout.full-table { grid-template-columns: minmax(0, 1fr); }
+.queue-area, .drawer { min-width: 0; }
+.queue-pager { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1); }
+.queue-pager select { max-width: 4rem; padding-inline: .15rem; }
+.queue-pager span { font-size: var(--xs); font-variant-numeric: tabular-nums; margin-inline-end: auto; }
+.queue-pager button { padding-inline: .35rem; white-space: nowrap; }
+.case-stream { display: grid; gap: var(--s2); }
+.stream-card { display: grid; width: 100%; gap: var(--s1); justify-items: start; text-align: start;
+  border-color: var(--panel-edge); padding: var(--s2); }
+.stream-card[aria-pressed="true"] { border-color: var(--action); box-shadow: inset 3px 0 var(--action); background: var(--selected); }
+.stream-head { display: flex; align-items: center; gap: var(--s2); width: 100%; }
+.stream-head small { margin-inline-start: auto; white-space: nowrap; font-size: var(--xs); }
+.review-status { display: inline-flex; align-items: center; gap: var(--s1); }
+.review-status .icon { width: .75rem; height: .75rem; color: var(--info-fg); }
+.stream-rank { color: var(--muted); font-weight: 650; }
+.stream-models { display: flex; flex-wrap: wrap; gap: var(--s1); }
+.model-mini { display: inline-flex; align-items: center; gap: var(--s1); padding: 0 .3rem; border-radius: var(--pill); font-size: var(--xs); white-space: nowrap;
+  background: var(--neutral-bg); color: var(--neutral-fg); }
+.model-mini[data-hue="danger"] { background: var(--danger-bg); color: var(--danger-fg); }
+.model-mini[data-hue="warning"] { background: var(--warning-bg); color: var(--warning-fg); }
+.model-mini[data-hue="unqueried"] { outline: 1px dashed var(--control-edge); outline-offset: -1px; }
+.drawer { gap: var(--s2); }
+.drawer-head { gap: var(--s1); }
+.banner { padding: var(--s2) var(--s3); border-radius: var(--r2); color: var(--info-fg); background: var(--info-bg); }
+.case-explanation p { color: var(--ink); }
+.banner.warning, .halt { background: var(--danger-bg); color: var(--danger-fg); }
+.matrix { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s1); }
+.model-card { min-width: 0; display: grid; justify-items: start; align-content: start;
+  gap: .15rem; border-radius: var(--r2); border: 1px solid var(--panel-edge); padding: var(--s2);
+  background: var(--neutral-bg); }
+.model-card.danger { border-color: var(--danger-fg); }
+.model-card.warning { border-color: var(--warning-fg); }
+.model-card.unqueried { border-color: var(--control-edge); border-style: dashed; }
+.model-card small { font-size: var(--xs); }
+.ai-zone, .human-zone, .tier { gap: var(--s1); }
+.human-zone { padding: var(--s2) var(--s3); border: 1px solid var(--human-zone-edge);
+  border-radius: var(--r2); background: var(--human-zone-bg); }
+.human-zone h3 { color: var(--human-zone-edge); }
+.human-zone .badge:not(.screening) { background: var(--surface); }
+.decision-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s1); }
+.decision-card { display: flex; align-items: center; gap: var(--s1); cursor: pointer; font-size: .89em;
+  min-height: 2.7rem; position: relative; background: var(--surface); border: 1px solid var(--button-edge);
+  border-radius: var(--r1); padding: .2rem var(--s2); line-height: 1.2; }
+.decision-card small { display: block; font-size: var(--xs); font-weight: 400; }
+.decision-card input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.decision-card:hover, .decision-card:has(:checked) { background: var(--selected); border-color: var(--action); }
+.decision-card:has(:checked) { box-shadow: inset 0 0 0 1px var(--action); }
+.decision-card:has(:focus-visible) { outline: 2.5px solid var(--focus); outline-offset: 2px; }
+.review-form { gap: var(--s1); }
+.review-form > button { justify-self: start; }
+.session-meta { font-size: var(--xs); padding-block: .1rem; }
+.session-fields { margin-top: var(--s2); }
+.session-fields > button { align-self: end; justify-self: start; }
+.field-error { color: var(--danger-fg); font-size: var(--xs); }
+.field-error:empty { display: none; }
+.review-form input[aria-invalid="true"] { border-color: var(--danger-fg); }
+details { min-width: 0; }
+summary { color: var(--info-fg); font-weight: 650; overflow-wrap: anywhere; }
+.tier > details { border-top: 1px solid var(--line); padding-block: var(--s1); }
+dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: var(--s1) var(--s2);
+  margin-block: var(--s2); overflow-wrap: anywhere; }
+dd { margin: 0; }
+.review-history { margin: 0; padding-inline-start: var(--s5); }
+.notice:not(:empty) { margin: var(--s2) var(--s5) 0; padding: var(--s2);
+  background: var(--selected); border-radius: var(--r1); overflow-wrap: anywhere; }
+@media (min-width: 1100px) {
+  .notice:not(:empty) { margin-top: var(--s1); padding-block: var(--s1); font-size: var(--sm); }
+}
+.notice[role="alert"] { background: var(--danger-bg); color: var(--danger-fg); }
+.empty { display: grid; justify-items: center; text-align: center; gap: var(--s2); padding: var(--s5); }
+.empty > .icon, .halt > .icon { width: 2rem; height: 2rem; }
+.halt { padding: var(--s6); max-width: 42rem; }
+.file-grid, .boundary-grid, .question-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s2); }
+.file-card, .boundary-card { display: grid; align-content: start; gap: var(--s1);
+  background: var(--subtle); border-radius: var(--r2); padding: var(--s3); }
+.file-card .icon { color: var(--info-fg); }
+.boundary-card p { color: var(--muted); }
+.question-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block: var(--s3); }
+.custody-scope code { background: var(--warning-bg); color: var(--warning-fg); padding: .2rem; }
+dialog { width: min(47rem, 100% - 1.5rem); max-height: 90dvh; padding: var(--s4); background: var(--surface);
+  color: var(--ink); border: 1px solid var(--line); border-radius: var(--r3); }
+dialog::backdrop { background: var(--backdrop); }
+@media (max-width: 1239px) {
+  .layout { grid-template-columns: minmax(15rem, .55fr) minmax(0, 1fr); }
+  .priority-grid { grid-template-columns: minmax(14rem, .65fr) minmax(0, 1.45fr); }
+  .donut-box { grid-template-columns: 1fr; }
+  .priority-donut { max-width: 6rem; }
+}
+@media (max-width: 1099px) {
+  .shell { display: block; }
+  .rail { position: static; height: auto; display: grid; grid-template-columns: auto minmax(0, 1fr);
+    align-items: center; gap: var(--s2); padding: var(--s2) var(--s4); }
+  #nav { grid-column: 1 / -1; grid-row: 2; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .rail-tools { display: flex; flex-wrap: wrap; justify-content: end; margin-top: 0; }
+}
+@media (max-width: 850px) {
+  .topbar { grid-template-columns: minmax(0, 1fr); }
+  .top-actions { justify-content: start; }
+  .overview-grid, .layout { grid-template-columns: minmax(0, 1fr); }
+  .donut-box { grid-template-columns: minmax(5rem, .5fr) minmax(0, 1fr); }
+  .priority-donut { max-width: 8rem; }
+  .boundary-grid, .file-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .rail .workspace-tab { justify-content: center; }
+  .workspace-tab .icon, .tab-count { display: none; }
+}
+@media (max-width: 600px) {
+  main, .topbar { padding-inline: var(--s2); }
+  .rail { grid-template-columns: minmax(0, 1fr); padding-inline: var(--s2); }
+  #nav { grid-row: auto; gap: .125rem; }
+  .rail .workspace-tab { justify-content: center; min-height: 2.25rem; padding-inline: .125rem; font-size: var(--xs); }
+  .rail-tools { justify-content: start; gap: .125rem; }
+  .rail .rail-tools button { gap: .25rem; padding-inline: .25rem; min-height: 2rem; font-size: .6875rem; }
+  .rail .rail-tools .icon { width: .75rem; height: .75rem; }
+  .studio-hero { grid-template-columns: minmax(0, 1fr); padding: var(--s3); }
+  .hero-copy h2 { font-size: calc(1.43rem * var(--content-scale)); }
+  .hero-actions { display: flex; flex-wrap: wrap; }
+  .studio-flow { grid-template-columns: minmax(0, 1fr); gap: var(--s1); }
+  .studio-flow li + li { border-inline-start: 0; border-top: 1px solid var(--line); padding: var(--s1) 0 0; }
+  .matrix, .decision-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .matrix .model-card:first-child { grid-column: 1 / -1; }
+  .question-grid { grid-template-columns: minmax(0, 1fr); }
+  .panel { padding-inline: var(--s2); }
+  .events-table, #consensus-matrix .table-scroll { margin-inline: 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+</style></head>
+<body><input id="contrast" class="contrast-toggle" type="checkbox" hidden><div class="shell">
+<svg id="ss-icon-sprite" hidden aria-hidden="true">
+  <symbol id="ss-shield" viewBox="0 0 24 24"><path d="M12 2 3 5v6c0 5 3 8 9 11 6-3 9-6 9-11V5z M12 5.5 6.5 7.4V11c0 3 1.5 5.1 5.5 7.3 4-2.2 5.5-4.3 5.5-7.3V7.4z M9.4 11.8l1.8 1.8 3.4-3.5"/></symbol>
+  <symbol id="ss-shield-alert" viewBox="0 0 24 24"><path d="M12 2 3 5v6c0 5 3 8 9 11 6-3 9-6 9-11V5z M12 7v6 M12 16h.01"/></symbol>
+  <symbol id="ss-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5 M16 7l5 5-5 5 M14 5l-4 14"/></symbol>
+  <symbol id="ss-help" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .7-1 2.2 M12 17h.01"/></symbol>
+  <symbol id="ss-projector" viewBox="0 0 24 24"><path d="M3 4h18v13H3z M8 21l4-4 4 4 M6 13l4-4 3 2 4-4"/></symbol>
+  <symbol id="ss-verify" viewBox="0 0 24 24"><path d="M20 7v5h-5 M4 17v-5h5 M4.8 8a8 8 0 0 1 13-2l2.2 3 M19.2 16a8 8 0 0 1-13 2L4 15"/></symbol>
+  <symbol id="ss-export" viewBox="0 0 24 24"><path d="M12 3v12 M7 10l5 5 5-5 M4 16v4h16v-4"/></symbol>
+  <symbol id="ss-tab-dashboard" viewBox="0 0 24 24"><path d="M3 3h18v18H3z M7 16v-3 M12 16V8 M17 16v-5"/></symbol>
+  <symbol id="ss-tab-queue" viewBox="0 0 24 24"><path d="M4 5h16v14H4z M4 10h16 M4 14h16 M9 5v14"/></symbol>
+  <symbol id="ss-tab-journal" viewBox="0 0 24 24"><path d="M6 4h13v16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z M8 4v16 M11 9h5 M11 13h5"/></symbol>
+  <symbol id="ss-tab-seal" viewBox="0 0 24 24"><path d="M5 4h14v16H5z M14 8l-3 8 M10 8l-3 8 M8 11h8 M7 14h8"/></symbol>
+  <symbol id="ss-empty-log" viewBox="0 0 24 24"><path d="M7 5H5v16h14V5h-2 M9 3h6v4H9z M8 13l2 2 5-5 M8 18h8"/></symbol>
+  <symbol id="ss-empty-search" viewBox="0 0 24 24"><path d="M20 20l-5-5 M10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14z M7.5 10h5"/></symbol>
+  <symbol id="ss-check" viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/></symbol>
+  <symbol id="ss-alert" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19z M12 9v4 M12 16.5h.01"/></symbol>
+</svg>
+<template id="ss-svg-proto"><svg><defs><pattern><path></path><circle></circle></pattern></defs><g></g><rect></rect><circle></circle><line></line><path></path><text></text><title></title><use></use></svg></template>
+<aside id="rail" class="rail" aria-label="Điều hướng SafeShift"><div class="brand"><span id="brand-icon"></span><div class="brand-text"><strong>SafeShift</strong><small>Thẩm định An toàn Đa Mô hình</small></div></div><nav id="nav" role="tablist" aria-label="Không gian làm việc" hidden></nav><div id="rail-tools" class="rail-tools" aria-label="Tiện ích"></div></aside><div class="studio-canvas"><header class="topbar"><div class="top-context"><h1 id="workspace-title">Tổng quan</h1><div class="modes" id="modes"></div></div><div id="toolbar" class="top-actions" aria-label="Công cụ dữ liệu"></div></header><div id="feedback" class="notice" role="status"></div><main id="app"><noscript>Cần bật JavaScript để xem hồ sơ thẩm định.</noscript></main></div><dialog id="help" aria-labelledby="help-title"></dialog></div>
+<script id="ct3-ui-bootstrap" type="application/json">{"model":{"access_control_scope":"LOCAL_APPLICATION_VIEW_FILTER_NOT_IDENTITY_AUTH","allow_export":false,"allow_write":false,"audit_id_custody":"OP_CASE_KEY_DERIVED","budget":{"K_cap":4,"K_used":4,"M_cap":10,"M_used":10,"capacity_status":"WITHIN_CAPACITY","mandatory_backlog_n":0},"case_evidence_state_counts":{"conflict":1,"verified":3},"cases":[{"audit_case_id":"494fb53d0a4fda42d40ad5f086df6e5588c1d00093dec453d2e2ac1a07e38b6c","budget":{"K_cap":4,"K_used":4,"M_cap":10,"M_used":10,"capacity_status":"WITHIN_CAPACITY","mandatory_backlog_n":0},"cpu_derived":{"decision_ref":"SYNTHETIC-DECISION","derivation_id":"Normalization-V1","derived_label":"Level04","focal":{"label":"Level04","source_kind":"SYNTHETIC"},"peers":{"internvl35":{"label":"Level01","phase":"STAGE1","state":"PEER_HAZARD"},"minicpm":{"label":null,"phase":"STAGE2","state":"PEER_INVALID"}},"source_seal_sha256":"d2aed8150b8fd0943479aa31ed75f307629be0092ed3b0bb9da739f3db19a617"},"evidence_snapshot_sha256":"3f0ba44d495a8c997f25932eb0bf0e7f8e72e9c4157ba37c8498fd4921d02d53","field_status":{"audit_case_id":"verified","budget":{"K_cap":"verified","K_used":"verified","M_cap":"verified","M_used":"verified","capacity_status":"verified","mandatory_backlog_n":"verified"},"case":"conflict","cpu_derived":{"decision_ref":"verified","derivation_id":"verified","derived_label":"conflict","focal":{"label":"conflict","source_kind":"verified"},"peers":{"internvl35":{"label":"conflict","phase":"verified","state":"conflict"},"minicpm":{"label":"unavailable","phase":"verified","state":"verified"}},"source_seal_sha256":"verified"},"evidence_snapshot_sha256":"verified","hnlo_state":"model-generated","human_reviewer_decisions":"unavailable","original_execution":{"artifact_sha256":"verified","attempt_id":"verified","config_sha256":"verified","label":"model-generated","model_id":"verified","original_strict_c1_label":"conflict","revision":"verified","run_id":"verified","series_id":"verified","status":"verified"},"rank":"verified","readiness_state":"verified","reason":"verified","review_event_fields":[],"visual_evidence_status":"unavailable"},"hnlo_state":"USED_FOR_TIEBREAK_WITHIN_SERIES","human_reviewer_decisions":[],"original_execution":{"artifact_sha256":"d2aed8150b8fd0943479aa31ed75f307629be0092ed3b0bb9da739f3db19a617","attempt_id":"fixture-attempt","config_sha256":"08efe9fc749b017e0b025186571974dc327ab68e937b9bbf27fd223a87b5dc1e","label":"INVALID","model_id":"synthetic/MiniCPM","original_strict_c1_label":"INVALID","revision":"fixture-revision","run_id":"fixture-run","series_id":"fixture-series","status":"INVALID"},"rank":1,"readiness_state":"AUDIT_READY_METADATA_ONLY","reason":"PURCHASED_HAZARD","visual_evidence_status":"UNAVAILABLE_NO_IMAGE_RIGHTS"},{"audit_case_id":"97f606ed8d0b7292e87c8af5654b8e8f492c978967a435f0b23e01b46b9ab05a","budget":{"K_cap":4,"K_used":4,"M_cap":10,"M_used":10,"capacity_status":"WITHIN_CAPACITY","mandatory_backlog_n":0},"cpu_derived":{"decision_ref":null,"derivation_id":null,"derived_label":null,"focal":{"label":"Level04","source_kind":"SYNTHETIC"},"peers":{"internvl35":{"label":"Level04","phase":"STAGE1","state":"PEER_NORMAL"},"minicpm":{"label":null,"phase":"STAGE2","state":"PURCHASED_OUTPUT_MISSING"}},"source_seal_sha256":null},"evidence_snapshot_sha256":"952e61c7d57ed30b66745d05ba771569af1dc1d98b46699688c91db382c4f97c","field_status":{"audit_case_id":"verified","budget":{"K_cap":"verified","K_used":"verified","M_cap":"verified","M_used":"verified","capacity_status":"verified","mandatory_backlog_n":"verified"},"case":"verified","cpu_derived":{"decision_ref":"unavailable","derivation_id":"unavailable","derived_label":"unavailable","focal":{"label":"model-generated","source_kind":"verified"},"peers":{"internvl35":{"label":"model-generated","phase":"verified","state":"verified"},"minicpm":{"label":"unavailable","phase":"verified","state":"unavailable"}},"source_seal_sha256":"unavailable"},"evidence_snapshot_sha256":"verified","hnlo_state":"unavailable","human_reviewer_decisions":"unavailable","original_execution":{"artifact_sha256":"unavailable","attempt_id":"unavailable","config_sha256":"unavailable","label":"unavailable","model_id":"unavailable","original_strict_c1_label":"unavailable","revision":"unavailable","run_id":"unavailable","series_id":"unavailable","status":"unavailable"},"rank":"verified","readiness_state":"verified","reason":"verified","review_event_fields":[],"visual_evidence_status":"unavailable"},"hnlo_state":"MISSING_OR_INELIGIBLE","human_reviewer_decisions":[],"original_execution":{"artifact_sha256":null,"attempt_id":null,"config_sha256":null,"label":null,"model_id":null,"original_strict_c1_label":null,"revision":null,"run_id":null,"series_id":null,"status":null},"rank":2,"readiness_state":"AUDIT_READY_METADATA_ONLY","reason":"HASH_FILL","visual_evidence_status":"UNAVAILABLE_NO_IMAGE_RIGHTS"},{"audit_case_id":"1a84d57e172697ddff7d79d090f311ed46c2642f41bbbf11ab988f131a2ceab6","budget":{"K_cap":4,"K_used":4,"M_cap":10,"M_used":10,"capacity_status":"WITHIN_CAPACITY","mandatory_backlog_n":0},"cpu_derived":{"decision_ref":null,"derivation_id":null,"derived_label":null,"focal":{"label":"Level04","source_kind":"SYNTHETIC"},"peers":{"internvl35":{"label":null,"phase":null,"state":"UNQUERIED_PEER"},"minicpm":{"label":null,"phase":"STAGE1","state":"PEER_TECHNICAL_ERROR"}},"source_seal_sha256":null},"evidence_snapshot_sha256":"7a16374e2cfaf7067d54e66c385632ac41bb6ac1883f058efd498c4b92085b62","field_status":{"audit_case_id":"verified","budget":{"K_cap":"verified","K_used":"verified","M_cap":"verified","M_used":"verified","capacity_status":"verified","mandatory_backlog_n":"verified"},"case":"verified","cpu_derived":{"decision_ref":"unavailable","derivation_id":"unavailable","derived_label":"unavailable","focal":{"label":"model-generated","source_kind":"verified"},"peers":{"internvl35":{"label":"unavailable","phase":"unavailable","state":"unavailable"},"minicpm":{"label":"unavailable","phase":"verified","state":"verified"}},"source_seal_sha256":"unavailable"},"evidence_snapshot_sha256":"verified","hnlo_state":"model-generated","human_reviewer_decisions":"unavailable","original_execution":{"artifact_sha256":"unavailable","attempt_id":"unavailable","config_sha256":"unavailable","label":"unavailable","model_id":"unavailable","original_strict_c1_label":"unavailable","revision":"unavailable","run_id":"unavailable","series_id":"unavailable","status":"unavailable"},"rank":"verified","readiness_state":"verified","reason":"verified","review_event_fields":[],"visual_evidence_status":"unavailable"},"hnlo_state":"USED_FOR_ACQUISITION_WITHIN_SERIES","human_reviewer_decisions":[],"original_execution":{"artifact_sha256":null,"attempt_id":null,"config_sha256":null,"label":null,"model_id":null,"original_strict_c1_label":null,"revision":null,"run_id":null,"series_id":null,"status":null},"rank":3,"readiness_state":"AUDIT_READY_METADATA_ONLY","reason":"HNLO_ACQUISITION","visual_evidence_status":"UNAVAILABLE_NO_IMAGE_RIGHTS"},{"audit_case_id":"34ae4837cc43f731fe5e23242ddd9e3845478778e1dedca9aee381fdd7cff462","budget":{"K_cap":4,"K_used":4,"M_cap":10,"M_used":10,"capacity_status":"WITHIN_CAPACITY","mandatory_backlog_n":0},"cpu_derived":{"decision_ref":null,"derivation_id":null,"derived_label":null,"focal":{"label":"Level04","source_kind":"SYNTHETIC"},"peers":{"internvl35":{"label":null,"phase":null,"state":"UNQUERIED_PEER"},"minicpm":{"label":"Level04","phase":"STAGE1","state":"PEER_NORMAL"}},"source_seal_sha256":null},"evidence_snapshot_sha256":"88d70da752e4ae6f0921a7e96a20f51ff68508eff261068c84cd5c370531369e","field_status":{"audit_case_id":"verified","budget":{"K_cap":"verified","K_used":"verified","M_cap":"verified","M_used":"verified","capacity_status":"verified","mandatory_backlog_n":"verified"},"case":"verified","cpu_derived":{"decision_ref":"unavailable","derivation_id":"unavailable","derived_label":"unavailable","focal":{"label":"model-generated","source_kind":"verified"},"peers":{"internvl35":{"label":"unavailable","phase":"unavailable","state":"unavailable"},"minicpm":{"label":"model-generated","phase":"verified","state":"verified"}},"source_seal_sha256":"unavailable"},"evidence_snapshot_sha256":"verified","hnlo_state":"unavailable","human_reviewer_decisions":"unavailable","original_execution":{"artifact_sha256":"unavailable","attempt_id":"unavailable","config_sha256":"unavailable","label":"unavailable","model_id":"unavailable","original_strict_c1_label":"unavailable","revision":"unavailable","run_id":"unavailable","series_id":"unavailable","status":"unavailable"},"rank":"verified","readiness_state":"verified","reason":"verified","review_event_fields":[],"visual_evidence_status":"unavailable"},"hnlo_state":"NOT_USED_BY_POLICY","human_reviewer_decisions":[],"original_execution":{"artifact_sha256":null,"attempt_id":null,"config_sha256":null,"label":null,"model_id":null,"original_strict_c1_label":null,"revision":null,"run_id":null,"series_id":null,"status":null},"rank":4,"readiness_state":"AUDIT_READY_METADATA_ONLY","reason":"HASH_FILL","visual_evidence_status":"UNAVAILABLE_NO_IMAGE_RIGHTS"}],"chain_head_anchoring":"NO_REVIEW_LOG","cohort_sha256":"1633164db57b44b1f103e14b0689818464584331dc74a5799426eeb722492ccc","data_mode":"SYNTHETIC_DEMO","export_sha256":"f4e47dcf9aa73102fdc630cf60b329072244a2bf288d738c5e654e2de56b9700","file_sha256":"b58ea954338b4ed3634998e576491599cf9baebde917cbb5328a448dac58259e","head_receipt_origin":"NONE","head_receipt_warning":"Chưa cấu hình nhật ký duyệt cho nguồn này. Không có chuỗi sự kiện để đối chiếu.","hnlo_cross_series_pooled":false,"hnlo_states":["USED_FOR_ACQUISITION_WITHIN_SERIES","USED_FOR_TIEBREAK_WITHIN_SERIES","MISSING_OR_INELIGIBLE","NOT_USED_BY_POLICY"],"ledger_sha256":"ca4d035e224fe31709c82f2425e96b2f2982f62f473d844ef1e59cdf2d4fef67","model_calls":{"cap":10,"internvl35":2,"minicpm":4,"qwen3":4,"total_used":10},"policy":"stratified_hnlo_acquisition","products_sha256":"c669f3768c5dc14e5e92dffec478816e9555d2d0f857e9bfc45f15e9a95d1204","provenance":{"field_status":{"products":"verified","products_sha256":"verified"},"products":{"minicpm":{"synthetic":{"artifact_sha256":"d2aed8150b8fd0943479aa31ed75f307629be0092ed3b0bb9da739f3db19a617","config_sha256":"08efe9fc749b017e0b025186571974dc327ab68e937b9bbf27fd223a87b5dc1e","model_id":"synthetic/MiniCPM","revision":"fixture-revision"}}},"products_sha256":"c669f3768c5dc14e5e92dffec478816e9555d2d0f857e9bfc45f15e9a95d1204"},"queue_sha256":"d8b7381a76953c1565f29de6e4b7605d609fd17cbee47eebfae055c2691fd965","readiness_state":"AUDIT_READY_METADATA_ONLY","reason_counts":{"HASH_FILL":2,"HNLO_ACQUISITION":1,"PURCHASED_HAZARD":1},"reasons":["PURCHASED_ABSTENTION","PURCHASED_HAZARD","HNLO_ACQUISITION","HASH_FILL"],"result_status":"SYNTHETIC_ONLY","review_choices":["CONFIRM_NORMAL","ESCALATE_HAZARD_L1","ESCALATE_HAZARD_L2","ESCALATE_HAZARD_L3","INSUFFICIENT_EVIDENCE","DEFER_ADJUDICATION"],"review_events":[],"review_events_n":0,"reviewed_cases_n":0,"role":"blind_reviewer","runtime_mode":"STATIC_SNAPSHOT_OFFLINE","schema":"safeshift-ct3-review-queue-v1.1","status":"VERIFIED","trusted_head":null,"upstream_result_status":"SYNTHETIC_ONLY","verified_cases_n":4,"visual_evidence_status":"UNAVAILABLE_NO_IMAGE_RIGHTS","warnings":[],"workload":{"acquired_hazard_flags_n":1,"capacity_status":"WITHIN_CAPACITY","fill_reviews_n":3,"flag_overflow_n":0,"mandatory_backlog_n":0,"mandatory_n":0,"mandatory_selected_n":0,"ranked_slots_n":4,"review_cap":4,"unique_reviews_n":4,"unused_review_slots_n":0}}}</script>
+<script id="ct3-ui-app">'use strict';
+const bootstrap = JSON.parse(document.getElementById('ct3-ui-bootstrap').textContent);
+const app = document.getElementById('app');
+const nav = document.getElementById('nav');
+const feedback = document.getElementById('feedback');
+const peers = {
+  UNQUERIED_PEER: ['unqueried', 'Chưa gọi'],
+  PEER_INVALID: ['invalid', 'Lỗi định dạng'],
+  PEER_TECHNICAL_ERROR: ['technical', 'Lỗi kỹ thuật'],
+  PURCHASED_OUTPUT_MISSING: ['missing', 'Thiếu đầu ra'],
+  PEER_NORMAL: ['normal', 'Bình thường'],
+  PEER_HAZARD: ['hazard', 'Nguy hiểm']
+};
+const reasonNames = {
+  PURCHASED_ABSTENTION: 'Bắt buộc kiểm tra', PURCHASED_HAZARD: 'Ưu tiên bất đồng',
+  HNLO_ACQUISITION: 'Tín hiệu nghi ngờ HNLO', HASH_FILL: 'Lấp đầy suất K'
+};
+const stateNames = {
+  verified: 'Khớp bản ghi', 'model-generated': 'Do mô hình sinh',
+  unavailable: 'Chưa có ở nguồn này', conflict: 'Có bất đồng nhãn'
+};
+const decisionNames = {
+  CONFIRM_NORMAL: 'Xác nhận bình thường', ESCALATE_HAZARD_L1: 'Nâng cảnh báo Mức 1',
+  ESCALATE_HAZARD_L2: 'Nâng cảnh báo Mức 2', ESCALATE_HAZARD_L3: 'Nâng cảnh báo Mức 3',
+  INSUFFICIENT_EVIDENCE: 'Chưa đủ bằng chứng kết luận', DEFER_ADJUDICATION: 'Tạm hoãn phán quyết'
+};
+const modelNames = {qwen3: 'Qwen3', internvl35: 'InternVL3.5', minicpm: 'MiniCPM'};
+const hnloNames = {
+  USED_FOR_ACQUISITION_WITHIN_SERIES: 'Dùng để chọn ca trong cùng nguồn',
+  USED_FOR_TIEBREAK_WITHIN_SERIES: 'Dùng để phá hòa trong cùng nguồn',
+  MISSING_OR_INELIGIBLE: 'Thiếu điểm hoặc ca chưa đủ điều kiện',
+  NOT_USED_BY_POLICY: 'Chính sách này chưa dùng tín hiệu'
+};
+const headNames = {
+  NONE: 'Chưa có biên nhận', CLI_SUPPLIED_RECEIPT: 'Biên nhận cung cấp qua dòng lệnh',
+  APP_GENERATED_LOCAL_SIDECAR: 'Biên nhận do ứng dụng tạo cùng nhật ký',
+  NO_REVIEW_LOG: 'Chưa cấu hình nhật ký',
+  UNANCHORED_INTERNAL_CHAIN_ONLY: 'Chuỗi nội bộ chưa có biên nhận đối chiếu',
+  EXTERNAL_HEAD_RECEIPT_MATCHED: 'Đầu chuỗi khớp biên nhận'
+};
+const workspaces = [
+  ['tong-quan', 'Tổng quan', 'tab-dashboard'],
+  ['hang-doi', 'Hàng đợi', 'tab-queue'],
+  ['nhat-ky', 'Nhật ký', 'tab-journal'],
+  ['nguon-goc', 'Kiểm chứng', 'tab-seal']
+];
+
+const sealMessage = 'Tệp hàng đợi và chuỗi sự kiện đã qua đối chiếu mã băm SHA-256. '
+  + 'Dấu hiệu sửa đổi được xử lý tại cổng toàn vẹn, độc lập với bất đồng mô hình. '
+  + 'Kết luận an toàn thực địa cần bằng chứng và đánh giá riêng.';
+const captureMessage = 'Đưa vào hàng đợi (queue capture) là chọn ca chờ xem xét. '
+  + 'Nhãn gốc được giữ nguyên và nguy hiểm thực địa còn cần xác minh.';
+const peerSeverity = [
+  'PEER_HAZARD:Level01', 'PEER_HAZARD:Level02', 'PEER_HAZARD:Level03',
+  'PEER_INVALID', 'PEER_TECHNICAL_ERROR', 'PURCHASED_OUTPUT_MISSING',
+  'PEER_NORMAL:Level04', 'UNQUERIED_PEER'
+];
+const states = ['verified', 'model-generated', 'unavailable', 'conflict'];
+const sealKeys = ['file_sha256', 'export_sha256', 'cohort_sha256',
+                  'ledger_sha256', 'queue_sha256', 'products_sha256'];
+let model = bootstrap.model;
+let selectedId = null;
+let page = 0;
+let sort = ['rank', 1];
+let filters = {};
+let search = '';
+let pageSize = 25;
+let busy = false;
+let reviewBlocked = false;
+let draft = {reviewer_code: 'demo-reviewer', policy_or_rubric_version: 'demo-v1',
+             reason_code: 'SYNTHETIC_REVIEW', reviewer_decision: 'DEFER_ADJUDICATION',
+             timestamp_utc: ''};
+let queueKeys = null;
+let activeTab = 'tong-quan';
+let quick = 'all';
+let fullTable = false;
+let techMode = false;
+let refreshQueue = null;
+let chartId = 0;
+let onboardingOpen = true;
+
+function el(tag, value, cls) {
+  const node = document.createElement(tag);
+  if (value !== undefined) node.textContent = value;
+  if (cls) node.className = cls;
+  return node;
+}
+function code(value) { return el('code', value ?? 'null'); }
+function badge(value, label = stateNames[value] ?? value, cls = '') {
+  const node = el('span', label, ['tag', states.includes(value) ? value : '', cls].join(' ').trim());
+  node.title = value;
+  return node;
+}
+function button(label, action, cls, glyph) {
+  const node = el('button', label, cls);
+  node.type = 'button';
+  node.addEventListener('click', action);
+  if (glyph) node.prepend(icon(glyph));
+  return node;
+}
+function section(parent, title, id, cls = 'panel', heading = 'h2') {
+  const node = el('section', undefined, cls);
+  if (id) node.id = id;
+  node.append(el(heading, title));
+  parent.append(node);
+  return node;
+}
+function notice(title, message, variant = '', urgent = false) {
+  const node = el('div', undefined, 'banner ' + variant);
+  if (urgent) node.setAttribute('role', 'alert');
+  node.append(el('strong', title), el('p', message));
+  return node;
+}
+function details(label, ...children) {
+  const node = el('details');
+  node.append(el('summary', label), ...children);
+  return node;
+}
+function shortened(value, leading = 10, trailing = 6) {
+  if (value == null) return code(value);
+  if (value.length <= leading + trailing + 1) return code(value);
+  return details(value.slice(0, leading) + '…' + value.slice(-trailing), code(value));
+}
+function named(names, key) { return names[key] ? [key, names[key]] : key; }
+function list(parent, fields) {
+  const dl = el('dl');
+  for (const [label, value, flag] of fields) {
+    const dd = el('dd');
+    dd.append(value instanceof Node ? value : code(value));
+    if (flag) dd.append(' ', badge(flag));
+    dl.append(el('dt', label), dd);
+  }
+  parent.append(dl);
+}
+function fieldList(parent, record, flags = {}) {
+  list(parent, Object.entries(record).map(([key, value]) => [key, value, flags[key]]));
+}
+function peerMark(peer) {
+  const [variant, description] = peers[peer.state];
+  const hue = {normal: 'neutral', hazard: 'danger', unqueried: 'unqueried'}[variant] ?? 'warning';
+  const canonical = variant === 'hazard' ? peer.label : variant === 'invalid' ? 'INVALID' : null;
+  return aiBadge(description + (variant === 'hazard' ? ' · ' + peer.label : ''), hue,
+    variant === 'hazard' ? null : canonical);
+}
+function ratio(count, total) {
+  return count + ' / ' + total + (total === 0 ? ' · tỷ lệ không xác định'
+    : ' · ' + new Intl.NumberFormat('vi', {maximumFractionDigits: 1}).format(count * 100 / total) + '%');
+}
+function svgEl(tagName, attrs = {}) {
+  const node = document.getElementById('ss-svg-proto').content.querySelector(tagName).cloneNode(false);
+  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+  return node;
+}
+function icon(name) {
+  const svg = svgEl('svg', {class: 'icon', viewBox: '0 0 24 24', 'aria-hidden': 'true'});
+  svg.append(svgEl('use', {href: '#ss-' + name}));
+  return svg;
+}
+function chart(parts, scale, label) {
+  const svg = svgEl('svg', {class: 'chart',
+    role: 'img', 'aria-label': label + '. ' + parts.map(([name, n]) => name + ' ' + n).join(', ')});
+  svg.append(svgEl('rect', {class: 'track', width: '100%', height: '100%', rx: 6}));
+  const segments = parts.filter(([, count]) => count > 0);
+  let start = 0;
+  for (const [index, [, count, series]] of segments.entries()) {
+    const length = count * 100 / scale;
+    const left = index ? 1.25 : 0;
+    const right = index < segments.length - 1 ? 1.25 : 0;
+    const geometry = {height: '100%', rx: 6, style:
+      'x:calc(' + start + '% + ' + left + 'px);width:max(0px,calc(' + length + '% - ' + (left + right) + 'px))'};
+    svg.append(svgEl('rect', {...geometry, class: 'fill series-' + series}));
+    if (series === 'overload') {
+      const patternId = 'ss-overload-' + ++chartId;
+      const defs = svgEl('defs');
+      const pattern = svgEl('pattern', {id: patternId, patternUnits: 'userSpaceOnUse', width: 10, height: 10});
+      pattern.append(svgEl('path', {d: 'M-2 2l4-4 M0 10L10 0 M8 12l4-4', 'stroke-opacity': '.35'}));
+      defs.append(pattern);
+      svg.append(defs, svgEl('rect', {...geometry, fill: 'url(#' + patternId + ')'}));
+    }
+    start += length;
+  }
+  return svg;
+}
+function shapeMark(hue) {
+  const svg = svgEl('svg', {class: 'swatch', width: 10, height: 10,
+    viewBox: '0 0 11 11', 'aria-hidden': 'true'});
+  const marks = {
+    neutral: ['circle', {cx: 5.5, cy: 5.5, r: 4}],
+    danger: ['path', {d: 'M5.5 0.5 10.5 5.5 5.5 10.5 0.5 5.5z'}],
+    warning: ['path', {d: 'M5.5 1 10.5 10 0.5 10z'}],
+    unqueried: ['circle', {cx: 5.5, cy: 5.5, r: 4, class: 'hollow', 'stroke-dasharray': '2 1.5'}],
+    square: ['rect', {x: 1, y: 1, width: 9, height: 9, rx: 2}],
+    overload: ['path', {d: 'M3 1h5l2 2v5l-2 2H3L1 8V3z'}]
+  };
+  svg.append(svgEl(...marks[hue]));
+  return svg;
+}
+function legendMark(series) {
+  const hue = ['neutral', 'danger', 'warning', 'unqueried', 'square'][series] ?? 'overload';
+  const svg = shapeMark(hue);
+  svg.classList.add('series-' + series);
+  return svg;
+}
+function chartLegend(parts, denominator) {
+  const legend = el('ul', undefined, 'legend');
+  for (const [name, count, series, total = denominator] of parts) {
+    const item = el('li');
+    item.append(legendMark(series), ' ', name, ' · ', el('strong', ratio(count, total), 'count'));
+    legend.append(item);
+  }
+  return legend;
+}
+function svgText(parent, value, attrs) {
+  const node = svgEl('text', attrs);
+  node.textContent = value;
+  parent.append(node);
+}
+function percent(count, total) {
+  return total ? new Intl.NumberFormat('vi', {maximumFractionDigits: 1}).format(100 * count / total) + '%' : '—';
+}
+function ring(parts, total, value, caption, label, compact = false) {
+  const svg = svgEl('svg', {viewBox: '0 0 140 140', role: 'img', 'aria-label': label,
+    class: compact ? 'progress-ring' : 'priority-donut'});
+  const r = compact ? 56 : 54;
+  const geometry = {cx: 70, cy: 70, r, 'stroke-width': compact ? 10 : 17, fill: 'none'};
+  svg.append(svgEl('circle', {...geometry, class: 'ring-track'}));
+  let offset = 0;
+  for (const [count, hue] of parts) {
+    if (!count || !total) continue;
+    const share = 100 * count / total;
+    svg.append(svgEl('circle', {...geometry, pathLength: 100, class: 'ring-segment ' + hue,
+      transform: 'rotate(-90 70 70)', 'stroke-dasharray': share + ' ' + (100 - share),
+      'stroke-dashoffset': -offset}));
+    offset += share;
+  }
+  svgText(svg, value, {x: 70, y: caption ? 71 : 80, class: 'ring-value', 'text-anchor': 'middle'});
+  if (caption) svgText(svg, caption, {x: 70, y: 91, class: 'ring-caption', 'text-anchor': 'middle'});
+  return svg;
+}
+function onboarding(area, attention) {
+  const hero = el('section', undefined, 'studio-hero');
+  const summary = el('div', undefined, 'hero-copy');
+  summary.append(el('h2', 'Phát hiện rủi ro mất an toàn lao động mà một mô hình AI đơn lẻ dễ bỏ sót'));
+  const guide = el('p', 'Mô hình chính Qwen3 quét diện rộng. SafeShift gọi thêm InternVL3.5 và MiniCPM để kiểm tra chéo khi cần, rồi chọn các ca ưu tiên để con người thẩm định.');
+  guide.id = 'quick-start-guide';
+  summary.append(guide);
+  const actions = el('div', undefined, 'hero-actions');
+  const toggle = button('', () => { onboardingOpen = !onboardingOpen; sync(); }, 'hero-link');
+  toggle.setAttribute('aria-controls', guide.id);
+  function sync() {
+    guide.hidden = !onboardingOpen;
+    toggle.textContent = onboardingOpen ? 'Thu gọn hướng dẫn' : 'Hiện hướng dẫn';
+    toggle.setAttribute('aria-expanded', String(onboardingOpen));
+  }
+  sync();
+  actions.append(button(attention ? 'Thẩm định ngay ' + attention + ' ca cần lưu ý →' : 'Mở danh sách hàng đợi →',
+    () => openQueue(attention ? 'attention' : 'all'), 'primary'),
+    button('6 câu hỏi hiểu nhanh', () => document.getElementById('help-toggle').click(), 'hero-secondary', 'help'),
+    toggle);
+  hero.append(summary, actions);
+  area.append(hero);
+}
+function screening(row) {
+  const states = peerStates(row);
+  if (states.includes('PEER_HAZARD') || row.field_status.case === 'conflict') {
+    const hazard = states.includes('PEER_HAZARD');
+    const conflict = row.field_status.case === 'conflict';
+    const label = hazard && conflict ? 'Bất đồng · Cảnh báo nguy hiểm' : hazard ? 'Cảnh báo nguy hiểm' : 'Bất đồng nhãn';
+    return ['danger', label];
+  }
+  if (quickFilters.failure[1](row)) {
+    for (const [state, label] of [
+      ['PEER_TECHNICAL_ERROR', 'Lỗi kỹ thuật mô hình'],
+      ['PEER_INVALID', 'Lỗi định dạng đầu ra'],
+      ['PURCHASED_OUTPUT_MISSING', 'Thiếu đầu ra cần kiểm tra']
+    ]) {
+      if (states.includes(state)) return ['warning', label];
+    }
+    return ['warning', 'Ca bắt buộc kiểm tra'];
+  }
+  const normal = row.cpu_derived.focal.label === 'Level04' && states.includes('PEER_NORMAL')
+    && states.every(state => state === 'PEER_NORMAL' || state === 'UNQUERIED_PEER');
+  return ['neutral', normal ? 'Đồng thuận dự đoán bình thường' : 'Chưa ghi nhận bất đồng'];
+}
+function mark(hue, label) {
+  const node = el('span', undefined, 'badge screening ' + hue);
+  node.dataset.hue = hue;
+  node.append(shapeMark(hue));
+  if (label) node.append(el('span', label));
+  return node;
+}
+function aiBadge(label, hue, canonical) {
+  const node = mark(hue, label);
+  if (canonical) node.append(el('span', '· ' + canonical, 'tech-code'));
+  return node;
+}
+function focalBadge(row) {
+  const label = row.cpu_derived.focal.label;
+  const description = prediction(label);
+  const hue = description === 'Nguy hiểm' ? 'danger' : label === 'Level04' ? 'neutral' : 'warning';
+  return aiBadge(description + (hue === 'danger' ? ' · ' + label : ''), hue,
+    hue === 'danger' ? null : label);
+}
+function priorityCharts(area) {
+  const group = el('div', undefined, 'overview-grid priority-grid');
+  const priority = section(group, 'Phân nhóm ưu tiên', '', 'panel');
+  const counts = {danger: 0, warning: 0, neutral: 0};
+  for (const row of model.cases) counts[screening(row)[0]]++;
+  const total = model.verified_cases_n;
+  const groups = [
+    ['danger', 'AI cảnh báo nguy hiểm / Bất đồng', 'priority-danger'],
+    ['warning', 'Lỗi hoặc thiếu đầu ra AI', 'priority-warning'],
+    ['neutral', 'Chưa ghi nhận bất đồng', 'priority-neutral']
+  ];
+  const legend = el('div', undefined, 'donut-legend');
+  for (const [hue, label, filter] of groups) {
+    const item = button('', () => openQueue(filter), 'donut-filter');
+    const marker = mark(hue, '');
+    marker.setAttribute('aria-hidden', 'true');
+    item.append(marker, el('span', label), el('strong', counts[hue] + ' · ' + percent(counts[hue], total), 'count'));
+    legend.append(item);
+  }
+  const chartBox = el('div', undefined, 'donut-box');
+  chartBox.append(ring(groups.map(([hue]) => [counts[hue], hue]), total, total, 'ca hàng đợi',
+    groups.map(([hue, label]) => label + ' ' + counts[hue]).join(', ')), legend);
+  priority.append(chartBox);
+  const matrix = section(group, 'Ma trận đối chiếu dự đoán', 'consensus-matrix', 'panel');
+  const view = table(['Ca ưu tiên', 'Qwen3', 'InternVL3.5', 'MiniCPM', 'Kết luận sàng lọc AI'],
+    'Ma trận đối chiếu tối đa 5 ca ưu tiên');
+  for (const row of model.cases.slice(0, 5)) {
+    const choose = () => openQueue('all', {}, row.audit_case_id);
+    const entry = button('Ca #' + row.rank, choose, 'case-link');
+    const tr = addRow(view.body, [entry, focalBadge(row), peerMark(row.cpu_derived.peers.internvl35),
+      peerMark(row.cpu_derived.peers.minicpm), mark(...screening(row))]);
+    tr.addEventListener('click', event => { if (event.target !== entry) choose(); });
+  }
+  matrix.append(view.wrapper);
+  if (total > 5) {
+    const footer = el('div', undefined, 'controls between matrix-footer');
+    footer.append(el('small', 'Đang hiển thị 5 / ' + total + ' ca ưu tiên hàng đầu'),
+      button('Xem toàn bộ ' + total + ' ca →', () => openQueue(), 'text-action'));
+    matrix.append(footer);
+  }
+  area.append(group);
+}
+function reasonColumns(parent) {
+  const entries = Object.entries(reasonNames).map(([key, label]) => [key, label, model.reason_counts[key] ?? 0]);
+  const max = Math.max(1, ...entries.map(([, , count]) => count));
+  const svg = svgEl('svg', {viewBox: '0 0 480 138', class: 'reason-columns',
+    role: 'img', 'aria-label': entries.map(([, label, count]) => label + ' ' + count).join(', ')});
+  for (const y of [30, 72, 114]) svg.append(svgEl('line', {x1: 4, x2: 476, y1: y, y2: y, class: 'graph-grid'}));
+  const controls = el('div', undefined, 'reason-buttons');
+  for (const [i, [key, label, count]] of entries.entries()) {
+    const x = 60 + 120 * i;
+    const h = count * 84 / max;
+    svg.append(svgEl('rect', {x: x - 25, y: 114 - h, width: 50, height: h, rx: 4,
+      class: 'fill series-' + i}));
+    svgText(svg, count + ' · ' + percent(count, model.verified_cases_n),
+      {x, y: 107 - h, class: 'graph-label', 'text-anchor': 'middle'});
+    const choose = () => openQueue('all', {reason: key});
+    const hit = svgEl('rect', {x: x - 58, y: 6, width: 116, height: 108, class: 'column-hit'});
+    hit.addEventListener('click', choose);
+    svg.append(hit);
+    controls.append(button(label, choose, 'reason-filter'));
+  }
+  parent.append(svg, controls, el('small', captureMessage, 'capture-note'));
+}
+function capacityGauge(parent) {
+  const b = model.budget;
+  const w = model.workload;
+  const backlog = b.capacity_status === 'OVERLOAD' ? w.mandatory_backlog_n : 0;
+  const capacity = [
+    ['Ca bắt buộc đã chọn', w.mandatory_selected_n, 0],
+    ['Ca chọn theo xếp hạng', b.K_used - w.mandatory_selected_n, 1],
+    ['Suất trống', w.unused_review_slots_n, 3]
+  ];
+  if (backlog) capacity.push(['Tràn ngoài trần K (+' + backlog + ')', backlog, 'overload', w.mandatory_n]);
+  const scale = b.K_cap + backlog;
+  const threshold = scale ? 4 + 452 * b.K_cap / scale : 4;
+  const gauge = svgEl('svg', {viewBox: '0 0 480 60', class: 'capacity-gauge',
+    role: 'img', 'aria-label': 'Trần K = ' + b.K_cap + '. ' +
+      capacity.map(([name, count]) => name + ': ' + count).join(', ')});
+  const bar = chart(capacity, scale, 'Công suất người thẩm định');
+  for (const [key, value] of Object.entries({class: 'chart gauge-bar', x: 4, y: 27, width: 452, height: 20,
+    'aria-hidden': 'true'})) bar.setAttribute(key, value);
+  gauge.append(bar, svgEl('line', {x1: threshold, x2: threshold, y1: 19, y2: 58, class: 'threshold'}));
+  svgText(gauge, 'Trần K = ' + b.K_cap,
+    {x: threshold, y: 15, 'text-anchor': threshold < 100 ? 'start' : 'end', class: 'graph-label'});
+  parent.append(gauge, chartLegend(capacity, b.K_cap));
+  if (backlog) parent.append(notice('Vượt công suất thẩm định',
+    backlog + ' ca bắt buộc nằm ngoài trần K. Kiểm tra lại công suất trước khi lập lịch.', 'warning', true));
+  const calls = [['Qwen3', model.model_calls.qwen3, 0], ['InternVL3.5', model.model_calls.internvl35, 1],
+    ['MiniCPM', model.model_calls.minicpm, 2], ['Tiết kiệm chưa gọi', b.M_cap - b.M_used, 3]];
+  parent.append(el('h3', 'Ngân sách lượt gọi mô hình AI · ' + b.M_used + ' / ' + b.M_cap),
+    chart(calls, b.M_cap, 'Phân bổ lượt gọi mô hình'), chartLegend(calls, b.M_cap));
+}
+function dashboard(area, attention) {
+  onboarding(area, attention.count);
+  const total = model.verified_cases_n;
+  const b = model.budget;
+  const flow = el('ol', undefined, 'studio-flow');
+  const steps = [
+    ['Quét và đối chiếu AI', b.M_used + ' / ' + b.M_cap + ' lượt gọi AI', 'Qwen3 · InternVL3.5 · MiniCPM', 'M'],
+    ['Chọn ca ưu tiên', total + ' / ' + b.K_cap + ' ca chờ thẩm định', attention.count + ' ca cần lưu ý', 'K'],
+    ['Con người thẩm định', model.reviewed_cases_n + ' / ' + total + ' ca đã duyệt',
+      model.review_events_n + ' sự kiện trong nhật ký', '']
+  ];
+  for (const [i, [label, value, note, key]] of steps.entries()) {
+    const step = el('li');
+    const copy = el('div');
+    const name = el('h3', label);
+    if (key) name.append(el('span', key, 'tech-code'));
+    copy.append(name, el('strong', value), el('small', note));
+    step.append(el('span', i + 1, 'step-number'), copy);
+    if (i === 2) step.append(ring([[model.reviewed_cases_n, 'progress']], total,
+      percent(model.reviewed_cases_n, total), '', 'Tiến độ duyệt ' + value, true));
+    flow.append(step);
+  }
+  area.append(flow);
+  priorityCharts(area);
+  const analysis = el('div', undefined, 'overview-grid analysis-grid');
+  reasonColumns(section(analysis, 'Vì sao ca được đưa vào hàng đợi?', '', 'panel'));
+  capacityGauge(section(analysis, 'Công suất người thẩm định', '', 'panel stack'));
+  area.append(analysis);
+}
+function select(options, value, change) {
+  const node = el('select');
+  for (const option of options) {
+    const [key, label] = Array.isArray(option) ? option : [option, option];
+    const item = el('option', label);
+    item.value = key;
+    node.append(item);
+  }
+  node.value = value;
+  node.addEventListener('change', () => change(node.value));
+  return node;
+}
+function labeled(label, field) {
+  const node = el('label', label);
+  node.append(field);
+  return node;
+}
+function reviewCount(row) { return row.human_reviewer_decisions.length; }
+function isPeerColumn(key) { return key === 'internvl35' || key === 'minicpm'; }
+function column(row, key) {
+  if (key === 'review') return reviewCount(row);
+  if (key === 'case_flag') return row.field_status.case;
+  if (key === 'focal') return row.cpu_derived.focal.label ?? 'null';
+  if (isPeerColumn(key)) {
+    const {state, label} = row.cpu_derived.peers[key];
+    const severityKey = state === 'PEER_HAZARD' || state === 'PEER_NORMAL'
+      ? state + ':' + label : state;
+    return peerSeverity.indexOf(severityKey);
+  }
+  return row[key];
+}
+function filterValue(row, key) {
+  if (isPeerColumn(key)) return row.cpu_derived.peers[key].state;
+  if (key === 'review') return Math.min(2, reviewCount(row));
+  return column(row, key);
+}
+const quickFilters = {
+  all: ['Tất cả', () => true],
+  attention: ['Cần lưu ý', needsAttention],
+  hazard: ['Cảnh báo nguy hiểm', row => peerStates(row).includes('PEER_HAZARD')],
+  failure: ['Lỗi / Thiếu đầu ra', row => row.reason === 'PURCHASED_ABSTENTION'
+    || peerStates(row).some(state => ['PEER_INVALID', 'PEER_TECHNICAL_ERROR', 'PURCHASED_OUTPUT_MISSING'].includes(state))],
+  conflict: ['Có bất đồng nhãn', row => row.field_status.case === 'conflict'],
+  pending: ['Chưa duyệt', row => !reviewCount(row)],
+  'priority-danger': ['Cảnh báo hoặc bất đồng', row => screening(row)[0] === 'danger'],
+  'priority-warning': ['Lỗi hoặc thiếu đầu ra', row => screening(row)[0] === 'warning'],
+  'priority-neutral': ['Chưa ghi nhận bất đồng', row => screening(row)[0] === 'neutral']
+};
+function peerStates(row) { return Object.values(row.cpu_derived.peers).map(peer => peer.state); }
+function needsAttention(row) {
+  return ['conflict', 'failure', 'hazard'].some(key => quickFilters[key][1](row));
+}
+function attentionSummary(total) {
+  const groups = [
+    ['conflict', 'ca bất đồng nhãn (conflict)'],
+    ['failure', 'ca lỗi hoặc thiếu đầu ra mô hình đối chiếu / bắt buộc kiểm tra'],
+    ['hazard', 'ca có mô hình đối chiếu cảnh báo nguy hiểm']
+  ];
+  const counts = {conflict: 0, failure: 0, hazard: 0};
+  for (const row of model.cases) {
+    const match = groups.find(([key]) => quickFilters[key][1](row));
+    if (match) counts[match[0]]++;
+  }
+  const count = counts.conflict + counts.failure + counts.hazard;
+  const detail = groups.filter(([key]) => counts[key]).map(([key, label]) => counts[key] + ' ' + label).join(', ');
+  return {count, detail: count ? detail + '.' : 'Chưa có bất đồng, cảnh báo hoặc lỗi cần xem xét.',
+    chip: count + '/' + total + ' cần lưu ý'};
+}
+function openQueue(filter = 'all', advanced = {}, id = null) {
+  filters = advanced; quick = filter; search = ''; page = 0;
+  if (id) {
+    fullTable = false;
+    selectedId = id;
+    const index = filtered().findIndex(row => row.audit_case_id === id);
+    page = pageSize ? Math.max(0, Math.floor(index / pageSize)) : 0;
+  }
+  const alreadyOpen = activeTab === 'hang-doi';
+  activate('hang-doi', true, !id);
+  if (alreadyOpen) refreshQueue?.();
+  if (id) document.getElementById('case-heading')?.focus();
+}
+function emptyState(glyph, title, description, action) {
+  const node = el('div', undefined, 'empty');
+  node.append(icon(glyph), el('h3', title), el('p', description), action);
+  return node;
+}
+function filtered() {
+  const query = search.trim().toLowerCase();
+  const [key, direction] = sort;
+  const result = model.cases.filter(row => {
+    const searchable = [row.rank, row.audit_case_id, row.reason, reasonNames[row.reason],
+      ...row.human_reviewer_decisions.flatMap(event => [event.reviewer_code, event.reviewer_decision,
+        decisionNames[event.reviewer_decision]])];
+    return searchable.some(value => String(value).toLowerCase().includes(query))
+      && quickFilters[quick][1](row) && Object.entries(filters).every(([filter, value]) =>
+        !value || String(filterValue(row, filter)) === value);
+  });
+  return result.sort((a, b) => {
+    const av = column(a, key), bv = column(b, key);
+    return (av < bv ? -direction : av > bv ? direction : 0) || a.rank - b.rank;
+  });
+}
+function table(headers, ariaLabel) {
+  const wrapper = el('div', undefined, 'table-scroll');
+  wrapper.tabIndex = 0;
+  wrapper.setAttribute('role', 'region');
+  wrapper.setAttribute('aria-label', ariaLabel);
+  const node = el('table');
+  const head = el('thead'), row = el('tr'), body = el('tbody');
+  for (const header of headers) {
+    const th = el('th');
+    th.scope = 'col';
+    th.append(header);
+    row.append(th);
+  }
+  head.append(row);
+  node.append(head, body);
+  wrapper.append(node);
+  return {wrapper, body, headers: [...row.cells]};
+}
+function addRow(body, cells) {
+  const row = el('tr');
+  for (const value of cells) {
+    const td = el('td');
+    td.append(value);
+    row.append(td);
+  }
+  body.append(row);
+  return row;
+}
+function focalMark(row) {
+  const {label, source_kind} = row.cpu_derived.focal;
+  const cell = el('div');
+  const flag = row.field_status.cpu_derived.focal.label;
+  cell.append(badge(label), ' · ', code(source_kind), ' · ', badge(flag));
+  return cell;
+}
+function prediction(label) {
+  if (label === 'Level04') return 'Bình thường';
+  if (['Level01', 'Level02', 'Level03'].includes(label)) return 'Nguy hiểm';
+  return label === 'INVALID' ? 'Lỗi định dạng' : 'Chưa có nhãn';
+}
+function queue(panel) {
+  const tools = el('div', undefined, 'panel queue-tools stack');
+  const layout = el('div', undefined, 'layout');
+  const area = el('div', undefined, 'panel queue-area stack');
+  const detail = el('section', undefined, 'panel drawer stack');
+  detail.id = 'ho-so';
+  detail.setAttribute('aria-labelledby', 'case-heading');
+  layout.append(area, detail);
+  panel.append(tools, layout);
+
+  const actions = el('div', undefined, 'controls');
+  const searchBox = el('input', undefined, 'search');
+  searchBox.type = 'search';
+  searchBox.placeholder = 'Tìm hạng, mã ca, lý do hoặc quyết định…';
+  searchBox.setAttribute('aria-label', 'Tìm kiếm ca (/)');
+  searchBox.addEventListener('input', () => { search = searchBox.value; page = 0; refresh(); });
+  const advanced = button('Bộ lọc chi tiết', () => {
+    filterGrid.hidden = !filterGrid.hidden;
+    advanced.setAttribute('aria-expanded', String(!filterGrid.hidden));
+  });
+  advanced.setAttribute('aria-expanded', 'false');
+  const toggle = button('', () => { fullTable = !fullTable; refresh(); }, 'view-toggle');
+  toggle.setAttribute('aria-controls', 'queue-layout');
+  layout.id = 'queue-layout';
+  const reset = button('Đặt lại bộ lọc', () => {
+    filters = {}; search = ''; quick = 'all'; page = 0; refresh();
+  });
+  actions.append(searchBox, advanced, reset, toggle);
+  const chips = el('div', undefined, 'controls');
+  chips.setAttribute('role', 'group');
+  chips.setAttribute('aria-label', 'Lọc nhanh');
+  const chipButtons = Object.entries(quickFilters).filter(([key]) => !key.startsWith('priority-')).map(([key, [label]]) => {
+    const chip = button(label, () => { quick = key; page = 0; refresh(); }, 'chip');
+    chips.append(chip);
+    return [key, chip];
+  });
+  const filterGrid = el('div', undefined, 'filters');
+  const definitions = [
+    ['reason', 'Lý do', model.reasons.map(key => named(reasonNames, key))],
+    ['case_flag', 'Đối chiếu nhãn', [['conflict', 'Có bất đồng nhãn'], ['verified', 'Chưa ghi nhận bất đồng']]],
+    ['internvl35', 'InternVL3.5', Object.entries(peers).map(([key, value]) => [key, value[1]])],
+    ['minicpm', 'MiniCPM', Object.entries(peers).map(([key, value]) => [key, value[1]])],
+    ['hnlo_state', 'Tín hiệu HNLO', model.hnlo_states.map(key => named(hnloNames, key))],
+    ['review', 'Số lượt duyệt', [['0', 'Chưa duyệt'], ['1', '1 lượt duyệt'], ['2', 'Từ 2 lượt']]]
+  ];
+  const filterNodes = definitions.map(([key, label, choices]) => {
+    const control = select([['', 'Tất cả'], ...choices], filters[key] ?? '', value => {
+      filters[key] = value; page = 0; refresh();
+    });
+    filterGrid.append(labeled(label, control));
+    return [key, control];
+  });
+  advanced.setAttribute('aria-controls', 'queue-filters');
+  filterGrid.id = 'queue-filters';
+  tools.append(actions, chips, filterGrid);
+  filterGrid.hidden = true;
+
+  const columns = [['rank', 'Hạng'], ['audit_case_id', 'Mã ca'], ['reason', 'Lý do vào hàng'],
+    ['focal', 'Focal (Qwen3)'], ['internvl35', 'InternVL3.5'], ['minicpm', 'MiniCPM'],
+    ['case_flag', 'Đối chiếu nhãn'], ['review', 'Trạng thái duyệt']];
+  const sortButtons = columns.map(([key, label]) => button(label, () => {
+    sort = [key, sort[0] === key ? -sort[1] : 1]; page = 0; refresh();
+  }));
+  const display = table(sortButtons, 'Hàng đợi kiểm tra');
+  display.wrapper.classList.add('queue-table');
+  const pager = el('div', undefined, 'queue-pager');
+  const prev = button('Trang trước', () => { page--; refresh(); });
+  const next = button('Trang sau', () => { page++; refresh(); });
+  const count = el('span');
+  count.setAttribute('aria-live', 'polite');
+  const sizePicker = select(['25', '50', ['0', 'Tất cả']], String(pageSize),
+    value => { pageSize = Number(value); page = 0; refresh(); });
+  sizePicker.setAttribute('aria-label', 'Ca mỗi trang');
+  sizePicker.title = 'Ca mỗi trang';
+  pager.append(count, sizePicker, prev, next);
+  const stream = el('div', undefined, 'case-stream');
+  stream.setAttribute('aria-label', 'Dòng ca ưu tiên');
+  const activeFilter = el('span', undefined, 'filter-indicator');
+  chips.append(activeFilter);
+  const empty = emptyState('empty-search', 'Không tìm thấy ca phù hợp', 'Thử bỏ điều kiện lọc hoặc đổi từ khóa.',
+    button('Xóa bộ lọc để xem toàn bộ ca', () => { reset.click(); searchBox.focus(); }));
+  area.append(el('h2', 'Ca ưu tiên'), pager, display.wrapper, stream, empty);
+
+  let rows = [];
+  let focusButtons = new Map();
+  function showCase(id) {
+    fullTable = false;
+    refresh(id);
+    detail.querySelector('h2')?.focus();
+  }
+  function move(step, fromDetail = false) {
+    const index = rows.findIndex(row => row.audit_case_id === selectedId) + step;
+    if (!rows[index]) return;
+    page = Math.floor(index / (pageSize || rows.length));
+    refresh(rows[index].audit_case_id);
+    if (fromDetail) {
+      const direction = detail.querySelector(step < 0 ? '.previous-case' : '.next-case');
+      (direction.disabled ? detail.querySelector('h2') : direction).focus();
+    } else focusButtons.get(selectedId)?.focus();
+  }
+  function refresh(preferred = selectedId) {
+    rows = filtered();
+    const size = pageSize || rows.length || 1;
+    const pages = Math.ceil(rows.length / size);
+    page = Math.max(0, Math.min(page, pages - 1));
+    const visible = rows.slice(page * size, (page + 1) * size);
+    const active = visible.find(row => row.audit_case_id === preferred) ?? visible[0];
+    selectedId = active?.audit_case_id ?? null;
+    searchBox.value = search;
+    chipButtons.forEach(([key, chip]) => chip.setAttribute('aria-pressed', String(quick === key)));
+    filterNodes.forEach(([key, control]) => { control.value = filters[key] ?? ''; });
+    prev.disabled = page <= 0;
+    next.disabled = page + 1 >= pages;
+    prev.title = prev.disabled ? 'Đang ở trang đầu' : '';
+    next.title = next.disabled ? 'Đang ở trang cuối' : '';
+    count.textContent = rows.length + ' ca · Trang ' + (pages ? page + 1 : 0) + '/' + pages;
+    empty.hidden = Boolean(active);
+    display.wrapper.hidden = !active || !fullTable;
+    stream.hidden = !active || fullTable;
+    detail.hidden = !active || fullTable;
+    layout.classList.toggle('full-table', fullTable || !active);
+    toggle.textContent = fullTable ? 'Bàn chia đôi' : 'Bảng rộng 8 cột';
+    toggle.setAttribute('aria-pressed', String(fullTable));
+    const customFilter = quick.startsWith('priority-') ? quickFilters[quick][0] : '';
+    const activeLabels = [customFilter, ...filterNodes.filter(([key]) => filters[key])
+      .map(([, control]) => control.selectedOptions[0]?.textContent)].filter(Boolean);
+    activeFilter.textContent = activeLabels.join(' · ');
+    activeFilter.hidden = !activeLabels.length;
+    columns.forEach(([key, label], index) => {
+      const activeSort = sort[0] === key;
+      display.headers[index].setAttribute('aria-sort', activeSort ?
+        (sort[1] > 0 ? 'ascending' : 'descending') : 'none');
+      sortButtons[index].textContent = label + (activeSort ? (sort[1] > 0 ? ' ↑' : ' ↓') : '');
+    });
+    display.body.replaceChildren();
+    stream.replaceChildren();
+    focusButtons = new Map();
+    for (const row of visible) {
+      const id = row.audit_case_id;
+      const choose = () => showCase(id);
+      const selected = id === selectedId;
+      const reviews = reviewCount(row);
+      const reviewLabel = el('small', undefined, 'review-status');
+      if (reviews) reviewLabel.append(icon('check'), 'Đã duyệt (' + reviews + ')');
+      else reviewLabel.textContent = 'Chưa duyệt';
+      if (fullTable) {
+        const selectCase = button(String(row.rank), choose, 'numeric case-link');
+        selectCase.setAttribute('aria-label', 'Mở hồ sơ ca hạng ' + row.rank);
+        selectCase.tabIndex = selected ? 0 : -1;
+        focusButtons.set(id, selectCase);
+        const shortID = code(id.slice(0, 8) + '…');
+        const tr = addRow(display.body, [selectCase, shortID, reasonNames[row.reason], focalBadge(row),
+          peerMark(row.cpu_derived.peers.internvl35), peerMark(row.cpu_derived.peers.minicpm),
+          row.field_status.case === 'conflict' ? mark('danger', 'Có bất đồng nhãn')
+            : mark('neutral', 'Chưa ghi nhận bất đồng'), reviewLabel]);
+        tr.setAttribute('aria-selected', String(selected));
+        tr.addEventListener('click', event => { if (event.target !== selectCase) choose(); });
+      } else {
+        const card = button('', choose, 'stream-card');
+        card.setAttribute('aria-pressed', String(selected));
+        card.tabIndex = selected ? 0 : -1;
+        const head = el('span', undefined, 'stream-head');
+        head.append(el('span', '#' + row.rank, 'stream-rank'), el('strong', 'Ca ưu tiên #' + row.rank),
+          reviewLabel);
+        const marks = el('span', undefined, 'stream-models');
+        const outcomes = [focalBadge(row), peerMark(row.cpu_derived.peers.internvl35),
+          peerMark(row.cpu_derived.peers.minicpm)];
+        for (const [i, name] of ['Qwen3', 'InternVL', 'MiniCPM'].entries()) {
+          const status = outcomes[i];
+          const item = el('span', undefined, 'model-mini');
+          const hue = status.dataset.hue;
+          item.append(shapeMark(hue), name);
+          item.setAttribute('aria-label', name + ': ' + status.children[1].textContent);
+          item.dataset.hue = hue;
+          marks.append(item);
+        }
+        card.append(head, mark(...screening(row)), marks, el('span', id.slice(0, 8) + '…', 'tech-code'));
+        stream.append(card);
+        focusButtons.set(id, card);
+      }
+    }
+    if (active && activeTab === 'hang-doi' && !detail.hidden) {
+      const index = rows.indexOf(active);
+      renderDetail(detail, active, {move, index, total: rows.length});
+    } else detail.replaceChildren();
+  }
+  queueKeys = (event, target) => {
+    if (event.key === '/' && !target?.closest('input, select, textarea, [contenteditable]')) {
+      event.preventDefault(); searchBox.focus(); return;
+    }
+    if (event.key === 'Escape' && target === searchBox) {
+      event.preventDefault(); (focusButtons.get(selectedId) ?? reset).focus();
+    }
+    if (['ArrowUp', 'ArrowDown'].includes(event.key) &&
+        target?.closest('.queue-table, .case-stream, .drawer-head')) {
+      event.preventDefault();
+      move(event.key === 'ArrowDown' ? 1 : -1, detail.contains(target));
+    }
+  };
+  refreshQueue = () => refresh();
+  refresh();
+}
+function eventsTable(parent, events, compact = false) {
+  if (!events.length) { parent.append(el('p', 'Chưa có sự kiện duyệt.', 'muted')); return; }
+  if (compact) {
+    const history = el('ol', undefined, 'review-history');
+    for (const event of events) {
+      const item = el('li');
+      const fields = el('div');
+      fieldList(fields, event);
+      item.append(details(decisionNames[event.reviewer_decision] + ' · ' + event.timestamp_utc, fields));
+      history.append(item);
+    }
+    parent.append(history);
+    return;
+  }
+  const view = table(['Lượt', 'Ca thẩm định', 'Quyết định', 'Người duyệt & Rubric',
+    'Thời điểm UTC', 'Liên kết chuỗi băm'], 'Chuỗi sự kiện duyệt');
+  view.wrapper.classList.add('events-table');
+  const ranks = new Map(model.cases.map(row => [row.audit_case_id, row.rank]));
+  for (const event of events) {
+    const rank = ranks.get(event.audit_case_id);
+    const auditCase = el('div', undefined, 'event-case');
+    if (rank !== undefined) auditCase.append(el('strong', 'Ca #' + rank));
+    auditCase.append(shortened(event.audit_case_id, 8, 4));
+    const reviewer = el('div');
+    reviewer.append(code(event.reviewer_code), ' · ', code(event.policy_or_rubric_version));
+    const links = el('dl', undefined, 'event-links');
+    for (const [label, value] of [
+      ['Mã lý do', code(event.reason_code)],
+      ['Mã băm bằng chứng', shortened(event.evidence_snapshot_sha256)],
+      ['Mã băm sự kiện trước', shortened(event.prev_event_sha256)],
+      ['Mã băm sự kiện', shortened(event.event_sha256)]
+    ]) {
+      const data = el('dd');
+      data.append(value);
+      links.append(el('dt', label), data);
+    }
+    addRow(view.body, [code(event.sequence), auditCase,
+      badge(event.reviewer_decision, decisionNames[event.reviewer_decision]), reviewer,
+      code(event.timestamp_utc), details('Mã lý do & 3 mã băm', links)]);
+  }
+  parent.append(view.wrapper);
+}
+function comparison(parent, row) {
+  const {peers: values} = row.cpu_derived;
+  const area = section(parent, 'So sánh nhanh ba mô hình', '', 'stack ai-zone', 'h3');
+  const matrix = el('div', undefined, 'matrix');
+  const key = row.hnlo_state;
+  const hnlo = hnloNames[key];
+  const focalResult = focalBadge(row);
+  const focalCard = el('div', undefined, 'model-card ' + focalResult.dataset.hue);
+  focalCard.append(el('strong', 'Qwen3 · Mô hình chính'), focalResult, el('small', 'Lượt quét chính'),
+    el('span', 'Focal', 'tech-code'));
+  matrix.append(focalCard);
+  for (const [index, [peerKey, value]] of Object.entries(values).entries()) {
+    const result = peerMark(value);
+    const card = el('div', undefined, 'model-card ' + result.dataset.hue);
+    const phase = value.phase ? 'Giai đoạn ' + (value.phase === 'STAGE1' ? '1' : '2')
+      : 'Chưa gọi · Tiết kiệm ngân sách';
+    card.append(el('strong', modelNames[peerKey] + ' · Đối chiếu ' + (index + 1)), result, el('small', phase),
+      el('span', 'Peer · ' + value.state, 'tech-code'));
+    matrix.append(card);
+  }
+  area.append(matrix, el('small', 'Tín hiệu ưu tiên HNLO · ' + hnlo));
+}
+function caseExplanation(row) {
+  const {focal, peers: values} = row.cpu_derived;
+  const predictions = Object.entries(values).map(([key, peer]) => {
+    const name = modelNames[key];
+    return name + ' ' + ({
+      PEER_HAZARD: 'báo nguy hiểm', PEER_NORMAL: 'dự đoán bình thường',
+      UNQUERIED_PEER: 'chưa được gọi', PURCHASED_OUTPUT_MISSING: 'thiếu đầu ra',
+      PEER_INVALID: 'trả đầu ra sai định dạng', PEER_TECHNICAL_ERROR: 'gặp lỗi kỹ thuật'
+    }[peer.state]);
+  });
+  const reason = {
+    PURCHASED_ABSTENTION: 'Ca thuộc nhóm phải kiểm tra vì lượt gọi đối chiếu thiếu kết quả dùng được.',
+    PURCHASED_HAZARD: 'Tín hiệu nguy hiểm từ mô hình đối chiếu làm tăng ưu tiên của ca.',
+    HNLO_ACQUISITION: 'Tín hiệu nghi ngờ được dùng khi chọn ca.',
+    HASH_FILL: 'Ca được chọn theo quy tắc lấp đầy suất thẩm định còn lại.'
+  }[row.reason];
+  const alignment = row.field_status.case === 'conflict' ? ' Hồ sơ có bất đồng nhãn.' : '';
+  const hnlo = row.reason === 'HNLO_ACQUISITION' ? ' ' + hnloNames[row.hnlo_state] + '.' : '';
+  return 'Qwen3 ' + (focal.label ? 'dự đoán ' + prediction(focal.label).toLocaleLowerCase('vi')
+    : 'chưa có nhãn dùng được') + '. ' + predictions.join(', ') + '. ' + reason + alignment + hnlo;
+}
+function evidence(parent, row) {
+  const flags = row.field_status;
+  const area = section(parent, 'Hồ sơ bằng chứng', '', 'stack tier', 'h3');
+  const original = el('div');
+  fieldList(original, row.original_execution, flags.original_execution);
+  const {focal, peers: values, ...lineage} = row.cpu_derived;
+  const derived = el('div');
+  fieldList(derived, lineage, flags.cpu_derived);
+  list(derived, [['Qwen3', focalMark(row)], ['HNLO', row.hnlo_state, flags.hnlo_state],
+    ['hnlo_cross_series_pooled', String(model.hnlo_cross_series_pooled)],
+    ['evidence_snapshot_sha256', row.evidence_snapshot_sha256]]);
+  for (const [peer, value] of Object.entries(values)) {
+    derived.append(el('h3', modelNames[peer]));
+    fieldList(derived, value, flags.cpu_derived.peers[peer]);
+  }
+  const chain = el('div');
+  eventsTable(chain, row.human_reviewer_decisions);
+  const tiers = [
+    ['Tầng 1 · Thực thi gốc', row.original_execution.status === null
+      ? 'Nguồn này chưa có dấu vết thực thi theo ca.'
+      : 'Thông tin lượt chạy, cấu hình và đầu ra gốc.', original],
+    ['Tầng 2 · Dẫn xuất & Xếp hàng CPU', 'Dấu vết tạo nhãn và đưa ca vào hàng đợi.', derived],
+    ['Tầng 3 · Chuỗi băm sự kiện', reviewCount(row)
+      ? reviewCount(row) + ' sự kiện gắn với bản chụp bằng chứng của ca.' : 'Ca này chưa có sự kiện duyệt.', chain]
+  ];
+  for (const [index, [title, description, fields]] of tiers.entries()) {
+    const tier = details(title, el('p', description), fields);
+    if (index === 1) tier.insertBefore(el('p', '0 ảnh mở · 0 bounding box/polygon · 0 rationale AI', 'muted'), fields);
+    area.append(tier);
+  }
+}
+function renderDetail(parent, row, navigation) {
+  const head = el('div', undefined, 'drawer-head stack');
+  const top = el('div', undefined, 'controls between');
+  const title = el('h2', 'Hồ sơ ca #' + row.rank);
+  title.tabIndex = -1;
+  title.id = 'case-heading';
+  const before = button('← Ca trước', () => navigation.move(-1, true), 'previous-case');
+  const after = button('Ca sau →', () => navigation.move(1, true), 'next-case');
+  before.disabled = navigation.index === 0;
+  after.disabled = navigation.index === navigation.total - 1;
+  before.title = before.disabled ? 'Đang ở ca đầu trong bộ lọc' : '';
+  after.title = after.disabled ? 'Đang ở ca cuối trong bộ lọc' : '';
+  const context = el('div', undefined, 'controls between');
+  const explanation = el('strong', reasonNames[row.reason]);
+  explanation.title = row.reason;
+  context.append(explanation, el('span', row.reason + ' · field_status: ' + row.field_status.case + ' · ' +
+    row.audit_case_id.slice(0, 10) + '…', 'tech-code'));
+  const navButtons = el('div', undefined, 'controls');
+  navButtons.append(before, after);
+  top.append(title, navButtons);
+  head.append(top, context);
+  parent.replaceChildren(head);
+  parent.append(notice('Vì sao ca này cần người thẩm định?', caseExplanation(row), 'case-explanation'));
+  comparison(parent, row);
+  const reviewed = el('section', undefined, 'human-zone stack');
+  const headHuman = el('div', undefined, 'controls between');
+  const reviews = reviewCount(row);
+  const conflict = row.field_status.human_reviewer_decisions === 'conflict';
+  headHuman.append(el('h3', 'Quyết định của người kiểm tra'),
+    el('span', reviews ? reviews + ' lượt duyệt' : 'Chưa duyệt', 'badge'),
+    ...(conflict ? [mark('warning', 'Nhiều phán quyết khác nhau')] : []));
+  reviewed.append(headHuman);
+  if (reviews) {
+    const history = el('div');
+    eventsTable(history, row.human_reviewer_decisions, true);
+    reviewed.append(details('Xem lịch sử thẩm định', history));
+  }
+  parent.append(reviewed);
+  if (!model.allow_write || reviewBlocked) {
+    let reason = 'Phiên được cấu hình chỉ đọc.';
+    if (reviewBlocked) reason = 'Tạm khóa ghi. Hãy xác minh trạng thái nhật ký trước khi thao tác tiếp.';
+    if (model.data_mode === 'INTERNAL_CUSTODY_READONLY') reason = 'Hồ sơ lưu ký nội bộ khóa ghi quyết định duyệt.';
+    if (model.runtime_mode === 'STATIC_SNAPSHOT_OFFLINE') reason = 'Bản chụp tĩnh ngoại tuyến chỉ dùng để tra cứu. Khởi chạy máy chủ cục bộ trên dữ liệu tổng hợp để thử ghi quyết định.';
+    reviewed.append(el('p', reason, 'read-only-note'));
+  } else reviewForm(reviewed, row.audit_case_id);
+  evidence(parent, row);
+}
+function reviewForm(parent, id) {
+  if (!draft.timestamp_utc) draft.timestamp_utc = new Date().toISOString();
+  const form = el('form', undefined, 'review-form stack');
+  form.noValidate = true;
+  form.setAttribute('aria-label', 'Ghi quyết định duyệt thử nghiệm');
+  const choices = el('div', undefined, 'decision-grid');
+  choices.setAttribute('role', 'radiogroup');
+  choices.setAttribute('aria-label', 'Chọn quyết định');
+  const descriptions = {
+    CONFIRM_NORMAL: ['check', 'Ghi nhận ca bình thường'],
+    ESCALATE_HAZARD_L1: ['alert', 'Nguy hiểm cao nhất'],
+    ESCALATE_HAZARD_L2: ['alert', 'Nguy hiểm mức 2'],
+    ESCALATE_HAZARD_L3: ['alert', 'Nguy hiểm mức 3'],
+    INSUFFICIENT_EVIDENCE: ['help', 'Cần thêm bằng chứng'],
+    DEFER_ADJUDICATION: ['tab-journal', 'Xem xét vào lượt sau']
+  };
+  for (const key of model.review_choices) {
+    const [glyph, description] = descriptions[key];
+    const radio = el('input');
+    radio.type = 'radio';
+    radio.name = 'reviewer_decision';
+    radio.value = key;
+    radio.checked = key === draft.reviewer_decision;
+    radio.addEventListener('change', () => { if (radio.checked) draft.reviewer_decision = key; });
+    const card = el('label', undefined, 'decision-card');
+    const copy = el('span');
+    copy.append(el('strong', decisionNames[key]), el('small', description));
+    card.append(radio, icon(glyph), copy);
+    choices.append(card);
+  }
+  const fields = el('div', undefined, 'filters session-fields');
+  const metaText = () => 'Phiên thử nghiệm: ' + draft.reviewer_code + ' · Rubric ' +
+    draft.policy_or_rubric_version + ' · Giờ UTC tự động (Tùy chỉnh)';
+  const sessionDetails = details(metaText(), fields);
+  sessionDetails.className = 'session-meta';
+  form.append(choices, sessionDetails);
+  const inputs = [
+    ['reviewer_code', 'Mã người duyệt'], ['policy_or_rubric_version', 'Phiên bản rubric'],
+    ['reason_code', 'Mã lý do'], ['timestamp_utc', 'Thời điểm ISO-8601 UTC']
+  ];
+  const timestampError = el('span', '', 'field-error');
+  timestampError.id = 'timestamp-error';
+  timestampError.setAttribute('role', 'alert');
+  for (const [key, label] of inputs) {
+    const input = el('input');
+    input.required = true;
+    input.name = key;
+    input.maxLength = 96;
+    input.value = draft[key];
+    const field = labeled(label, input);
+    if (key === 'timestamp_utc') {
+      input.placeholder = '2026-12-07T10:30:00Z';
+      input.setAttribute('aria-describedby', timestampError.id);
+      field.append(timestampError);
+    }
+    input.addEventListener('input', () => {
+      draft[key] = input.value;
+      sessionDetails.firstElementChild.textContent = metaText();
+      input.removeAttribute('aria-invalid');
+      fieldError.textContent = '';
+      if (key === 'timestamp_utc') clearTimestampError();
+    });
+    const fieldError = key === 'timestamp_utc' ? timestampError : el('span', '', 'field-error');
+    if (key !== 'timestamp_utc') {
+      fieldError.id = key + '-error';
+      fieldError.setAttribute('role', 'alert');
+      field.append(fieldError);
+      input.setAttribute('aria-describedby', fieldError.id);
+    }
+    fields.append(field);
+  }
+  const timestamp = form.elements.namedItem('timestamp_utc');
+  function clearTimestampError() {
+    timestampError.textContent = '';
+    timestamp.removeAttribute('aria-invalid');
+  }
+  const submit = el('button', 'Ghi quyết định vào nhật ký', 'primary');
+  submit.id = 'submit-review';
+  submit.type = 'submit';
+  submit.dataset.request = '';
+  submit.disabled = busy;
+  fields.append(button('Cập nhật giờ UTC', () => {
+    draft.timestamp_utc = new Date().toISOString();
+    timestamp.value = draft.timestamp_utc;
+    clearTimestampError();
+  }));
+  form.append(submit);
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const missing = [...form.querySelectorAll('input[required]')].find(input => !input.value.trim());
+    if (missing) {
+      sessionDetails.open = true;
+      missing.setAttribute('aria-invalid', 'true');
+      document.getElementById(missing.getAttribute('aria-describedby')).textContent = 'Vui lòng điền trường này.';
+      missing.focus();
+      return;
+    }
+    const value = timestamp.value.trim();
+    const validShape = /^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,6})?(?:Z|\+00:00)$/.test(value);
+    const instant = validShape ? new Date(value) : null;
+    if (!instant || !Number.isFinite(instant.getTime()) ||
+        instant.toISOString().slice(0, 10) !== value.slice(0, 10) || value.startsWith('0000-')) {
+      sessionDetails.open = true;
+      timestamp.setAttribute('aria-invalid', 'true');
+      timestampError.textContent = 'Vui lòng nhập thời điểm UTC hợp lệ (ví dụ 2026-12-07T10:30:00Z) hoặc bấm Cập nhật giờ UTC.';
+      timestamp.focus();
+      return;
+    }
+    clearTimestampError();
+    draft.timestamp_utc = value;
+    request('/api/append-decision', {...draft, audit_case_id: id});
+  });
+  parent.append(form);
+}
+function liveActions(parent, verifyOnly = false, suffix = '') {
+  if (model.runtime_mode !== 'LOOPBACK_LIVE') return;
+  const actions = [
+    ['verify', verifyOnly ? 'Xác minh lại trên đĩa' : 'Kiểm tra lại trên đĩa', 'verify']
+  ];
+  if (!verifyOnly && model.allow_export) actions.push(['export-bundle', 'Xuất gói báo cáo tĩnh', 'export']);
+  for (const [route, label, glyph] of actions) {
+    const control = button(label, () => request('/api/' + route), '', glyph);
+    control.id = route + suffix;
+    control.dataset.request = '';
+    control.disabled = busy;
+    parent.append(control);
+  }
+}
+function journal(panel) {
+  const area = section(panel, 'Biên nhận đầu chuỗi', '', 'panel stack');
+  const tags = el('div', undefined, 'controls');
+  tags.append(badge(model.chain_head_anchoring, headNames[model.chain_head_anchoring]),
+    badge(model.head_receipt_origin, headNames[model.head_receipt_origin]));
+  area.append(tags, el('p', model.head_receipt_warning));
+  if (model.trusted_head) {
+    const head = el('div');
+    fieldList(head, model.trusted_head);
+    area.append(details('Xem chi tiết biên nhận TrustedLogHead', head));
+  }
+  const events = section(panel, 'Chuỗi sự kiện duyệt', '');
+  if (model.review_events.length) eventsTable(events, model.review_events);
+  else {
+    const writable = model.allow_write && !reviewBlocked;
+    events.append(emptyState('empty-log', 'Chưa có quyết định duyệt nào trong nhật ký',
+      writable ? 'Chọn một ca trong hàng đợi để ghi quyết định thử nghiệm vào chuỗi băm.'
+        : 'Phiên đang khóa ghi. Bạn có thể tra cứu và đối chiếu báo cáo đã có.',
+      button(writable ? 'Mở Hàng đợi để thẩm định ca →' : 'Mở Hàng đợi để xem ca →',
+        () => openQueue(), 'primary')));
+  }
+  const actions = section(panel, 'Xuất gói báo cáo tĩnh', '', 'panel stack');
+  const files = el('div', undefined, 'file-grid');
+  for (const [name, description] of [
+    ['ui_bundle.html', 'Giao diện tương tác ngoại tuyến'],
+    ['report.md', 'Báo cáo tổng hợp đọc nhanh'],
+    ['report.json', 'Dữ liệu kiểm toán chuẩn máy đọc'],
+    ['verify.json', 'Biên bản đối chiếu mã băm']
+  ]) {
+    const card = el('div', undefined, 'file-card');
+    card.append(icon('tab-journal'), code(name), el('small', description));
+    files.append(card);
+  }
+  actions.append(files, el('p', 'Bốn tệp phản ánh dữ liệu tại thời điểm xuất. Cùng một trạng thái cho gói tái lập từng byte.'));
+  const controls = el('div', undefined, 'controls');
+  liveActions(controls, false, '-journal');
+  if (controls.hasChildNodes()) actions.append(controls);
+}
+function provenance(panel) {
+  const limits = section(panel, 'Bốn ranh giới khi đọc hồ sơ', '', 'panel');
+  const cards = el('div', undefined, 'boundary-grid');
+  for (const [label, description] of [
+    ['Toàn vẹn dữ liệu SHA-256', 'Mã băm khớp xác nhận tính toàn vẹn của bản ghi. Tính đúng của nhãn và xác thực danh tính cần bằng chứng riêng.'],
+    ['Bất đồng mô hình AI', 'Các dự đoán khác nhau là tín hiệu để xem xét. Dấu hiệu sửa đổi được đối chiếu bằng các niêm phong.'],
+    ['Đưa vào hàng đợi', 'Ca được chọn để chờ xem xét. Nhãn gốc được giữ nguyên.'],
+    ['Phán quyết thẩm định', 'Nhật ký ghi nhận quyết định của người kiểm tra. Kết luận an toàn thực địa cần bằng chứng và đánh giá riêng.']
+  ]) {
+    const card = el('div', undefined, 'boundary-card');
+    card.append(el('h3', label), el('p', description));
+    cards.append(card);
+  }
+  limits.append(cards);
+  const area = section(panel, 'Đối chiếu niêm phong SHA-256', '');
+  const definitions = [
+    'Tệp đầu vào được đọc từ đĩa', 'Bản xuất hàng đợi đầy đủ', 'Nhóm ca dùng để tạo hàng đợi',
+    'Sổ lượt gọi mô hình', 'Danh sách ca được chọn và thứ hạng', 'Danh mục sản phẩm mô hình'
+  ];
+  const seals = table(['Nội dung được niêm phong', 'Mã băm SHA-256'], 'Sáu niêm phong');
+  sealKeys.forEach((key, index) => {
+    const name = el('span', definitions[index]);
+    const hash = shortened(model[key]);
+    hash.title = key;
+    addRow(seals.body, [name, hash]);
+  });
+  area.append(seals.wrapper);
+  const sources = section(panel, 'Sản phẩm mô hình và quyền xem', '', 'panel stack');
+  const view = table(['Mô hình', 'Chuỗi nguồn', 'Định danh đã niêm phong'], 'Sản phẩm mô hình');
+  for (const [modelName, series] of Object.entries(model.provenance.products)) {
+    for (const [name, identity] of Object.entries(series)) {
+      const fields = el('div');
+      fieldList(fields, identity);
+      addRow(view.body, [modelNames[modelName] ?? modelName, code(name), details('Xem định danh', fields)]);
+    }
+  }
+  sources.append(view.wrapper);
+  const role = el('div');
+  list(role, [['Vai trò', model.role], ['Phạm vi', model.access_control_scope]]);
+  sources.append(el('p', 'Vai trò giới hạn nội dung hiển thị trên máy này. Quyền tệp do hệ điều hành quản lý.'),
+    details('Xem phạm vi vai trò RoleAccessGate', role));
+  for (const [key, label] of [['synthetic_trace_summary', 'Tóm tắt dấu vết tổng hợp'],
+                              ['post_lock_readiness_summary', 'Mức sẵn sàng sau khóa']]) {
+    if (!model[key]) continue;
+    const summary = el('div');
+    fieldList(summary, model[key]);
+    sources.append(details(label, summary));
+  }
+  const source = el('div');
+  list(source, [['Chính sách', model.policy], ['Lược đồ', model.schema], ['Mức sẵn sàng', model.readiness_state],
+    ['Phạm vi lưu ký', model.audit_id_custody], ['Trạng thái kết quả', model.result_status],
+    ['Trạng thái nguồn đầu vào', model.upstream_result_status]]);
+  sources.append(details('Xem trạng thái và chính sách nguồn dữ liệu', source));
+  if (model.data_mode === 'INTERNAL_CUSTODY_READONLY') {
+    const scope = el('div', undefined, 'controls custody-scope');
+    for (const value of [model.audit_id_custody, model.result_status, model.upstream_result_status]) {
+      if (value) scope.append(code(value));
+    }
+    sources.append(scope);
+  }
+}
+function message(text, urgent = false) {
+  feedback.setAttribute('role', urgent ? 'alert' : 'status');
+  feedback.textContent = text;
+}
+async function request(path, payload = {}) {
+  if (busy) return;
+  busy = true;
+  const focusedId = document.activeElement?.id;
+  for (const control of document.querySelectorAll('[data-request]')) control.disabled = true;
+  app.setAttribute('aria-busy', 'true');
+  message('Đang xử lý yêu cầu cục bộ…');
+  try {
+    const response = await fetch(path, {method: 'POST', cache: 'no-store',
+      headers: {'Content-Type': 'application/json', 'X-SafeShift-CSRF': bootstrap.csrf_token},
+      body: JSON.stringify(payload)});
+    const data = await response.json();
+    if (path === '/api/verify' && response.ok) {
+      model = data;
+      reviewBlocked = model.status !== 'VERIFIED';
+      message(model.status === 'VERIFIED' ? 'Đã xác minh nguồn và chuỗi trên đĩa.'
+        : model.status + ' · ' + model.error_code, reviewBlocked);
+    } else if (!response.ok) {
+      message((data.event_persisted ? 'Đã ghi sự kiện vào nhật ký. Dừng gửi lại và đối chiếu biên nhận.'
+        : 'Yêu cầu cục bộ chưa hoàn tất. Kiểm tra thông báo trước khi thử lại.') + ' · ' + data.code, true);
+      if (data.retry_forbidden || data.status === 'INTEGRITY_HALT' || data.status === 'ACCESS_DENIED') {
+        reviewBlocked = true;
+        model = {...model, status: data.status, error_code: data.code, cases: [], allow_export: false};
+      }
+    } else if (path === '/api/append-decision') {
+      draft.timestamp_utc = new Date().toISOString();
+      const current = await fetch('/api/state', {cache: 'no-store'});
+      if (!current.ok) throw Error();
+      model = await current.json();
+      message('Đã ghi sự kiện số ' + data.event.sequence + ' vào nhật ký.');
+    } else {
+      message('Đã xuất gói trong thư mục đã cấu hình · ' + data.bundle);
+    }
+  } catch {
+    if (path === '/api/append-decision') {
+      reviewBlocked = true;
+      message('Chưa xác nhận trạng thái ghi. Hãy xác minh nhật ký trước khi gửi thêm.', true);
+    } else {
+      message('Không nhận được phản hồi hợp lệ từ máy chủ cục bộ.', true);
+    }
+  } finally {
+    busy = false;
+    app.removeAttribute('aria-busy');
+    render();
+    const target = focusedId && document.getElementById(focusedId);
+    if (target && !target.closest('[hidden]')) target.focus();
+    else if (model.status !== 'VERIFIED') document.getElementById('halt-heading')?.focus();
+    else if (path === '/api/append-decision') document.getElementById('case-heading')?.focus();
+  }
+}
+function glossary() {
+  const dialog = document.getElementById('help');
+  let restore;
+  const toggle = button('Hướng dẫn 60 giây (?)', () => {
+    if (dialog.open) { dialog.close(); return; }
+    restore = document.activeElement;
+    dialog.showModal();
+    toggle.setAttribute('aria-expanded', 'true');
+  }, '', 'help');
+  toggle.id = 'help-toggle';
+  toggle.setAttribute('aria-controls', dialog.id);
+  toggle.setAttribute('aria-expanded', String(dialog.open));
+  const head = el('div', undefined, 'controls between');
+  const title = el('h2', 'Hướng dẫn 60 giây');
+  title.id = 'help-title';
+  head.append(title, button('Đóng (Esc)', () => dialog.close()));
+  dialog.replaceChildren(head);
+  const glossaryList = [
+    ['M', 'Ngân sách lượt gọi mô hình AI. Mỗi lượt gọi được tính vào trần M.'],
+    ['K', 'Số suất người kiểm tra có thể dành cho hàng đợi.'],
+    ['Mô hình chính (Focal)', 'Qwen3 tạo dự đoán dùng làm điểm xuất phát.'],
+    ['Mô hình đối chiếu (Peer)', 'InternVL3.5 và MiniCPM cung cấp nhãn bổ sung khi được gọi.'],
+    ['Đối chiếu nhãn', 'Có bất đồng khi Qwen3 dự đoán bình thường và mô hình đối chiếu báo nguy hiểm, '
+      + 'khi nhãn C1 khác nhãn dẫn xuất CPU hoặc khi các lượt duyệt có phán quyết khác nhau.'],
+    ['Đầu ra dự đoán', 'Level04 là bình thường, Level01–03 là nguy hiểm theo mô hình. '
+      + 'Lỗi định dạng, lỗi kỹ thuật, thiếu đầu ra và chưa gọi được ghi riêng.'],
+    ['Trạng thái duyệt', 'Đếm các lượt người kiểm tra đã ghi quyết định cho ca.'],
+    ['Tín hiệu HNLO', 'Điểm chênh giữa nhãn nguy hiểm và bình thường (Hazard–Normal Label Log-Odds). '
+      + 'Dùng để ưu tiên xem một số ca Qwen3 đoán bình thường nhưng vẫn có dấu hiệu nghi ngờ.'],
+  ];
+  const terms = el('dl');
+  for (const [term, text] of glossaryList) terms.append(el('dt', term), el('dd', text));
+  const body = el('div', undefined, 'stack');
+  const questions = el('div', undefined, 'question-grid');
+  for (const [question, answer] of [
+    ['SafeShift giải quyết bài toán gì?', 'Ưu tiên xem lại những ca có dấu hiệu mất an toàn mà một mô hình đơn lẻ dễ bỏ sót.'],
+    ['Sao kết hợp 3 mô hình AI?', 'Qwen3 quét diện rộng. InternVL3.5 và MiniCPM đối chiếu khi cần trong giới hạn lượt gọi.'],
+    ['Mô hình nào đang báo nguy hiểm?', 'Mở hồ sơ ca và xem thẻ dự đoán có hình thoi đỏ. Mỗi thẻ ghi rõ tên mô hình.'],
+    ['Sao ca này được xếp ưu tiên?', 'Hồ sơ ca nêu lý do chọn cùng dự đoán và tình trạng đầu ra của từng mô hình.'],
+    ['Tôi cần làm gì tiếp theo?', 'Mở hàng đợi, đối chiếu ba dự đoán. Trong phiên thử nghiệm cục bộ, chọn và ghi quyết định vào nhật ký.'],
+    ['Đâu là kết quả AI, đâu là phán quyết con người?', 'Hai phần được đặt riêng trong hồ sơ. Phần quyết định có nền xanh lam và lịch sử duyệt riêng.']
+  ]) {
+    const card = el('div', undefined, 'boundary-card');
+    card.append(el('h3', question), el('p', answer));
+    questions.append(card);
+  }
+  const shortcuts = table(['Phím', 'Thao tác'], 'Phím tắt');
+  for (const [key, action] of [['1–4', 'Chuyển không gian'], ['/', 'Tìm ca'],
+    ['↑ / ↓', 'Chọn ca hoặc di chuyển trong nhóm quyết định'], ['P', 'Chuyển chế độ trình chiếu'],
+    ['?', 'Mở hướng dẫn'], ['Esc', 'Đóng hướng dẫn hoặc rời ô tìm kiếm']]) {
+    addRow(shortcuts.body, [code(key), action]);
+  }
+  body.append(questions, details('Từ điển thuật ngữ', terms), details('Bảng phím tắt', shortcuts.wrapper),
+    notice('Toàn vẹn bản ghi', sealMessage));
+  dialog.append(body);
+  dialog.onclose = () => {
+    toggle.setAttribute('aria-expanded', 'false');
+    if (restore instanceof HTMLElement && restore.isConnected) restore.focus();
+  };
+  return toggle;
+}
+function locationTab() {
+  const fragment = location.hash.slice(1);
+  return workspaces.some(([id]) => id === fragment) ? fragment : 'tong-quan';
+}
+function activate(id, navigate = false, focus = navigate) {
+  if (model.status !== 'VERIFIED') return;
+  const changed = activeTab !== id;
+  activeTab = id;
+  document.getElementById('workspace-title').textContent = workspaces.find(([key]) => key === id)[1];
+  for (const [key] of workspaces) {
+    const active = key === id;
+    const tab = document.getElementById('tab-' + key);
+    tab.setAttribute('aria-selected', String(active));
+    tab.tabIndex = active ? 0 : -1;
+    document.getElementById(key).hidden = !active;
+  }
+  if (changed && id === 'hang-doi') refreshQueue?.();
+  if (navigate && location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+  if (navigate && changed) window.scrollTo(0, 0);
+  if (focus) document.getElementById('tab-' + id).focus({preventScroll: true});
+}
+function render() {
+  const toolbar = document.getElementById('toolbar');
+  const modes = document.getElementById('modes');
+  const contrast = document.getElementById('contrast');
+  const brand = document.getElementById('brand-icon');
+  if (!brand.hasChildNodes()) brand.append(icon('shield'));
+  app.replaceChildren();
+  nav.replaceChildren();
+  modes.replaceChildren();
+  toolbar.replaceChildren();
+  queueKeys = null;
+  refreshQueue = null;
+  chartId = 0;
+  const help = glossary();
+  const projector = button('Chế độ trình chiếu', () => {
+    contrast.checked = !contrast.checked;
+    projector.setAttribute('aria-pressed', String(contrast.checked));
+  }, '', 'projector');
+  projector.id = 'projector';
+  projector.setAttribute('aria-pressed', String(contrast.checked));
+  const utilities = document.getElementById('rail-tools');
+  const technical = button('Hiện mã kỹ thuật', () => {
+    techMode = !techMode;
+    document.querySelector('.shell').classList.toggle('show-tech', techMode);
+    technical.setAttribute('aria-pressed', String(techMode));
+  }, '', 'code');
+  technical.id = 'tech-toggle';
+  technical.setAttribute('aria-pressed', String(techMode));
+  utilities.replaceChildren(technical, projector, help);
+  const live = model.runtime_mode === 'LOOPBACK_LIVE';
+  function modePill(token, label, variant = '') {
+    const pill = el('span', label, 'mode-pill ' + variant);
+    pill.title = token;
+    modes.append(pill);
+  }
+  if (model.data_mode === 'INTERNAL_CUSTODY_READONLY') modePill(model.data_mode,
+    'Hồ sơ lưu ký nội bộ (Chỉ đọc) · INTERNAL CUSTODY ONLY', 'mode-data');
+  if (model.data_mode === 'SYNTHETIC_DEMO') modePill(model.data_mode,
+    'Bản trình diễn dữ liệu tổng hợp · SYNTHETIC DEMO — NOT RESEARCH RESULT', 'mode-data');
+  if (live) modePill(model.runtime_mode, 'Máy chủ cục bộ · 127.0.0.1', 'mode-runtime');
+  else modePill(model.runtime_mode, 'Bản chụp tĩnh ngoại tuyến (Offline Snapshot)', 'mode-runtime');
+  if (model.status !== 'VERIFIED') {
+    nav.hidden = true;
+    document.getElementById('workspace-title').textContent = 'Hồ sơ tạm dừng';
+    utilities.hidden = true;
+    const area = el('section', undefined, 'panel halt stack');
+    area.setAttribute('role', 'alert');
+    const heading = el('h2', model.status === 'ACCESS_DENIED'
+      ? 'Phiên chưa có quyền truy cập' : 'Dừng kiểm tra toàn vẹn');
+    heading.id = 'halt-heading';
+    heading.tabIndex = -1;
+    area.append(icon('shield-alert'), heading, el('p', 'Nguồn hoặc nhật ký chưa qua xác minh, hoặc phiên thiếu quyền mở hồ sơ.'),
+      el('p', 'Danh sách ca đã được ẩn để bảo toàn hồ sơ.'), code(model.status + ' · ' + model.error_code),
+      el('p', live ? 'Kiểm tra tệp, quyền và biên nhận đã cấu hình, rồi xác minh lại trên đĩa.'
+        : 'Đề nghị người giữ hồ sơ xác minh nguồn và tạo lại bản chụp.'));
+    const controls = el('div', undefined, 'controls');
+    liveActions(controls, true);
+    area.append(controls);
+    app.append(area);
+    return;
+  }
+  nav.hidden = false;
+  utilities.hidden = false;
+  const integrity = button('Toàn vẹn dữ liệu: Khớp 6/6 mã băm SHA-256',
+    () => activate('nguon-goc', true), 'integrity-status', 'check');
+  toolbar.append(integrity);
+  liveActions(toolbar);
+  const attention = attentionSummary(model.verified_cases_n);
+  const counts = [model.verified_cases_n + ' ca', attention.chip, model.review_events_n, '6/6 khớp'];
+  const renderers = [dashboard, queue, journal, provenance];
+  activeTab = locationTab();
+  workspaces.forEach(([id, label, glyph], index) => {
+    const tab = button(label, () => activate(id, true), 'workspace-tab', glyph);
+    tab.setAttribute('aria-label', label + ' · ' + counts[index]);
+    const chip = el('span', counts[index], 'tab-count');
+    if (id === 'hang-doi') chip.title = attention.chip + '. ' + attention.detail;
+    if (id === 'nguon-goc') chip.prepend(icon('check'));
+    tab.append(chip);
+    tab.id = 'tab-' + id;
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', id);
+    nav.append(tab);
+    const panel = el('section', undefined, 'stack');
+    panel.id = id;
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', tab.id);
+    panel.tabIndex = 0;
+    app.append(panel);
+    renderers[index](panel, attention);
+  });
+  activate(activeTab);
+}
+
+document.addEventListener('keydown', event => {
+  const target = event.target instanceof Element ? event.target : null;
+  if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
+  const editing = target?.closest('input, select, textarea, [contenteditable]');
+  const help = document.getElementById('help');
+  if (event.key === '?' && !editing && model.status === 'VERIFIED') {
+    event.preventDefault(); document.getElementById('help-toggle').click(); return;
+  }
+  if (help.open) return;
+  if (model.status !== 'VERIFIED') return;
+  if (!editing && event.key.toLowerCase() === 'p') {
+    event.preventDefault(); document.getElementById('projector').click(); return;
+  }
+  const position = workspaces.findIndex(([id]) => id === activeTab);
+  if (!editing && /^[1-4]$/.test(event.key)) {
+    event.preventDefault(); activate(workspaces[Number(event.key) - 1][0], true); return;
+  }
+  if (target?.closest('[role="tab"]')) {
+    const next = {ArrowLeft: (position + 3) % 4, ArrowRight: (position + 1) % 4,
+      ArrowUp: (position + 3) % 4, ArrowDown: (position + 1) % 4, Home: 0, End: 3}[event.key];
+    if (next !== undefined) { event.preventDefault(); activate(workspaces[next][0], true); return; }
+  }
+  if (event.key === '/' && !editing && activeTab !== 'hang-doi') activate('hang-doi', true, false);
+  if (activeTab === 'hang-doi') queueKeys?.(event, target);
+});
+if (typeof window !== 'undefined') {
+  window.addEventListener('hashchange', () => activate(locationTab()));
+  window.addEventListener('popstate', () => activate(locationTab()));
+}
+render();
+</script></body></html>

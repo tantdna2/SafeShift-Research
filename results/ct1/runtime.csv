@@ -1,0 +1,2 @@
+versions,calls,new_oom,generation_seconds,gpu0_allocated_gib,gpu0_reserved_gib,gpu1_allocated_gib,gpu1_reserved_gib
+v10 and v13,180,0,5170.589,8.375,8.461,9.191,9.361

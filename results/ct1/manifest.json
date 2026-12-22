@@ -1,0 +1,14 @@
+{
+  "version": "Development80 closed 2026-12-06",
+  "upstream_commit": "ade132fcfbc049abcb7dd224d935104024f9c45b",
+  "scope": "EXPLORATORY_EXPOSED_TRAIN",
+  "limit": "Development only",
+  "documents_sha256": {
+    "docs/research/THESIS_CT1_PILOT48_SCIENTIFIC_RESULTS.md": "537ac41e82cf14f89009867d3707f01e2d4c8e5a6e645e0b2340547503f5014c",
+    "docs/research/CT1_DEVELOPMENT80_FINAL_RESULTS_20261206.md": "c7f2bef5aea630f7572ce13f47273e3187df2072707e192abd5c165f9ce19f6d"
+  },
+  "tables_sha256": {
+    "outcomes.csv": "eaed0d2d0b7a4ec560bcab05267d571b49622cd31ad419a3c7c0529e73088995",
+    "runtime.csv": "d8171e5892b6165e7c8c9cdfe88eac0544b5ebbcec613edc5467a6b5f116a913"
+  }
+}

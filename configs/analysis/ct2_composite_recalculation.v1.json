@@ -1,0 +1,227 @@
+{
+  "anchor": {
+    "model_call_cap": 6372,
+    "review_cap": 188,
+    "seed": 0
+  },
+  "archives": {
+    "recovery224": {
+      "filename": "hnlo-qwen3-s2-recovery224-v1-20261022.tar.gz",
+      "inner_tar": {
+        "sha256": "da56ff98a6504faff7f3bff73b9797a25c8b36cadd87d8a3be056379f785c673",
+        "size_bytes": 6724361
+      },
+      "manifest": {
+        "sha256": "9758269c44ca8256588e2c685b09c29f33fe4dbe7891f7116d445c5b6cffe285",
+        "size_bytes": 5668063
+      },
+      "physical": {
+        "sha256": "da56ff98a6504faff7f3bff73b9797a25c8b36cadd87d8a3be056379f785c673",
+        "size_bytes": 6724361
+      }
+    },
+    "v4_s0": {
+      "filename": "hnlo-train-v4-qwen3-s0-a1.tar.gz",
+      "inner_tar": {
+        "sha256": "bcaaa0b09dd664a39d0a1059d442e6eac2ed7352634e18dc0525926bb25e0dcc",
+        "size_bytes": 15312302
+      },
+      "manifest": {
+        "sha256": "036fe817a81b6942964a9c27f63f1be36c080dd8df4cd0549518d29422ca8162",
+        "size_bytes": 12035992
+      },
+      "physical": {
+        "sha256": "bcaaa0b09dd664a39d0a1059d442e6eac2ed7352634e18dc0525926bb25e0dcc",
+        "size_bytes": 15312302
+      }
+    },
+    "v4_s1": {
+      "filename": "hnlo-train-v4-qwen3-s1-a1.tar.gz",
+      "inner_tar": {
+        "sha256": "af4e05c3d8b63e552166a8f7eb671ae3ec4836fef32ec4e534b0563cc13017c2",
+        "size_bytes": 15328483
+      },
+      "manifest": {
+        "sha256": "e7f9e356e9643d607cb167cbc425b85450f535ebe76d2d368338fc2b6384f3f3",
+        "size_bytes": 12035992
+      },
+      "physical": {
+        "sha256": "af4e05c3d8b63e552166a8f7eb671ae3ec4836fef32ec4e534b0563cc13017c2",
+        "size_bytes": 15328483
+      }
+    },
+    "v4_s2": {
+      "filename": "Qwen3-Shard2-V4.zip",
+      "inner_tar": {
+        "sha256": "2dc356fcba9fe2ce5dfc4e3dc9a45286fe5382f574c02d38d7517580e38cd920",
+        "size_bytes": 12031765
+      },
+      "manifest": {
+        "sha256": "b5c5b3dfb6e9ad270174d364a7544ed93e4d47f8518e372ecdd106b862b33ae1",
+        "size_bytes": 9499470
+      },
+      "physical": {
+        "sha256": "e77199b0818c45e2a15be2815485493fa4a78d064f82288d497fd8d82ecd4f0d",
+        "size_bytes": 12618750
+      }
+    },
+    "v4_s3": {
+      "filename": "hnlo-train-v4-qwen3-s3-a1.tar.gz",
+      "inner_tar": {
+        "sha256": "07abe1551e51b9194dcd1a32b79a93940a435a6567b61275d887c6d0878a5273",
+        "size_bytes": 15298327
+      },
+      "manifest": {
+        "sha256": "6aa273860e54781b3eebf00308b236c702ee0b4ca2a3bc341472cea8e1f5055c",
+        "size_bytes": 12023213
+      },
+      "physical": {
+        "sha256": "07abe1551e51b9194dcd1a32b79a93940a435a6567b61275d887c6d0878a5273",
+        "size_bytes": 15298327
+      }
+    }
+  },
+  "benchmark": {
+    "path": "configs/analysis/full_train_benchmark.v1.json",
+    "sha256": "2afc5418f1c98b64521cc15cc5c2edd5b34cb46e1c8928370307cfa6aa2af940",
+    "size_bytes": 1895
+  },
+  "composite_config": {
+    "path": "configs/analysis/qwen3_full_train_composite.v1.json",
+    "sha256": "7e8002e3de962bb546f50839ddb0696f90e0712fe7dcb41508eae568b1e9947c",
+    "size_bytes": 8542
+  },
+  "composite_manifest_sha256": "7e7793073eb639a2d0bd22e84c11cd773be7fdb86e7e1f5f59e3baf0dd0c98de",
+  "decisions": {
+    "CT2-COMP-1": "Qwen3 Composite V1 on all 3,763 TRAIN samples is treated as one unified focal product (alongside InternVL3.5 Grammar V2 and MiniCPM Normalization V1, with MiniCPM strict C1 kept only as syntax sensitivity).",
+    "CT2-COMP-2": "Unified HNLO comparability across all 3,763 records is admitted only after passing dual raw-trace verification (3,763/3,763 step=7 bare prefix, 4-label probability mass >= 0.999999, max |recomputed-saved| <= 1e-12), identical model/revision/prompt/tokenizer/policy/runtime verification, and zero cross-unit exact-SHA duplicate score divergence (44/44 pairs |d_HNLO| == 0.0, including 3/3 cross-series pairs).",
+    "CT2-COMP-3": "H2 uses a single unified HNLO ranking across all 2,609 Qwen3-Level04 eligible candidates without per-series Hamilton quota allocation, paired against unstratified Uniform Hash Acquisition + InternVL Severity at matched (M_cap, K_cap).",
+    "CT2-COMP-4": "Unified HNLO-Only at M_cap = 3,763 (0 peer calls) and Unified 2x2 Factorial Ablation (Random/Unified-HNLO Acquisition x Hash/Unified-HNLO Tie-Break) for InternVL3.5 and MiniCPM V1 are evaluated directly on the full eligible cohort E = 2,609.",
+    "CT2-COMP-5": "Strict GT blindness (debit-before-read and sealed ledger/queue digests prior to GT scoring), zero overwriting of locked CT2-M1 and Track A artifacts, and zero TEST 1,250 access are enforced."
+  },
+  "eligible_n": 2609,
+  "evidence_status_labels": {
+    "benchmark_status": "OWNER_ACCEPTED_FULL_TRAIN_BENCHMARK_RESULTS",
+    "official_report_status": "OFFICIAL_REPORT_NOT_EXECUTED_CLOSED_BY_OWNER",
+    "result_status": "EXPLORATORY_EXPOSED_TRAIN",
+    "upstream_historical_status": "PROVISIONAL_PRE_FINAL_ADMISSION"
+  },
+  "locked_references": {
+    "ct2_m1_evaluation": {
+      "path": "data/processed/thesis-ct2/ct2-m1-v1/evaluation.json",
+      "sha256": "94f835b11da84aff3599b1de20749ee95ba8df0def3044aaa74407d4aa197669",
+      "size_bytes": 28860267
+    },
+    "ct3_anchor_queue": {
+      "path": "data/processed/thesis-ct2/ct2-m1-v1/ct3_anchor_queue_summary.json",
+      "sha256": "aa2e72f9d900be90b55b629f2512759a2502df2f27b4d835ab8e2fa14d87e267",
+      "size_bytes": 97977
+    },
+    "track_a_analysis": {
+      "path": "data/processed/thesis-track-a-20261209/cpu-runs-v2/run-01/track_a_analysis.json",
+      "sha256": "fc352a81e73d16404e99d893f4ff4b8ee1b8ef8fa1c5834f8cefaf5a74920fa5",
+      "size_bytes": 216404
+    }
+  },
+  "model_call_caps": [
+    3763,
+    4139,
+    4891,
+    5643,
+    6372,
+    6748,
+    8981
+  ],
+  "neon_raw_audit": {
+    "path": "data/processed/thesis-ct2/ct2-m1-design/round2-neon-critique/NEON_AUDIT_OF_SOL.json",
+    "sha256": "a5c4c00a14d8e9a188234ce874d77b54db876a284d28bc3b9e415a6369a31a32",
+    "size_bytes": 76740
+  },
+  "official_products": [
+    "QWEN3_FULL_TRAIN_COMPOSITE_V1",
+    "INTERNVL35_FULL_TRAIN_GRAMMAR_V2",
+    "MINICPM_FULL_TRAIN_NORMALIZATION_V1"
+  ],
+  "planned_n": 3763,
+  "projection_members": {
+    "cohort": {
+      "sha256": "d3e01a7ada38bc3c68217bd19bfdfba055a27241b11732da8723243a17d39f35",
+      "size_bytes": 935125
+    },
+    "internvl35": {
+      "sha256": "af58fcb60c43bf689e3fbe74250e641f1645a0b4cee375bdf856e1aa14ff859e",
+      "size_bytes": 1305569
+    },
+    "minicpm": {
+      "sha256": "1e576b51eace6897ac14d8b81ff1fb745e8a745c294b051de5ebf87d07e53f90",
+      "size_bytes": 1579734
+    },
+    "qwen3": {
+      "sha256": "5dd2c9d042f822805c157088c1fc6b489e90c10374a28b66db79648b61864b3b",
+      "size_bytes": 1281172
+    }
+  },
+  "raw_gate": {
+    "abs_tolerance": 1e-12,
+    "candidate_ids": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "mass_min": 0.999999,
+    "prefix_ids": [
+      4913,
+      82,
+      38618,
+      8274,
+      3252,
+      4449,
+      15
+    ],
+    "step": 7
+  },
+  "reference_review_caps": [
+    1133
+  ],
+  "result_status": "EXPLORATORY_EXPOSED_TRAIN",
+  "review_caps": [
+    37,
+    188,
+    376
+  ],
+  "schema": "safeshift-ct2-composite-recalculation-v1",
+  "screening": {
+    "path": "data/processed/thesis-ct2/screening-v1/screening.json",
+    "sha256": "b4b90d393bfe85b5cb5a56138214785482615790afe2040bc2821d0883719c4e",
+    "size_bytes": 3476315
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "sol_raw_audit": {
+    "path": "data/processed/thesis-ct2/ct2-m1-design/round1-sol/QWEN3_HNLO_LINEAGE_AUDIT.json",
+    "sha256": "097038fd24494c9d9fa80d74cc33f2cb341927b7017182a3a4c8a7b3eac5785a",
+    "size_bytes": 22342
+  },
+  "upstream_result_status": "PROVISIONAL_PRE_FINAL_ADMISSION"
+}

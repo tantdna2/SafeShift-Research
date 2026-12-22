@@ -1,0 +1,5 @@
+version,fixture,check,passed,total,scope
+M1,H1 anchor,queue integrity,188,188,metadata only
+M2 V3,mixed upstream suite,methods,40,40,historical QA
+M2 V3,mixed upstream suite,subtests,334,334,historical QA
+M2 V3,synthetic,repeated export files,12,12,historical QA

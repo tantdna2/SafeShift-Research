@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="SafeShift shield and review path">
+ <rect width="96" height="96" rx="24" fill="#0d2036"/>
+ <path d="M48 13L78 24V43Q78 68 48 83Q18 68 18 43V24Z" fill="none" stroke="#62e5c7" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M32 50L42 60L65 35" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="65" cy="35" r="6" fill="#ffbd65"/>
+</svg>

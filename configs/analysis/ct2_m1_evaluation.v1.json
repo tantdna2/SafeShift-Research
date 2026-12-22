@@ -1,0 +1,226 @@
+{
+  "anchor": {
+    "model_call_cap": 6372,
+    "review_cap": 188,
+    "seed": 0
+  },
+  "archives": {
+    "recovery224": {
+      "filename": "hnlo-qwen3-s2-recovery224-v1-20261022.tar.gz",
+      "inner_tar": {
+        "sha256": "da56ff98a6504faff7f3bff73b9797a25c8b36cadd87d8a3be056379f785c673",
+        "size_bytes": 6724361
+      },
+      "manifest": {
+        "sha256": "9758269c44ca8256588e2c685b09c29f33fe4dbe7891f7116d445c5b6cffe285",
+        "size_bytes": 5668063
+      },
+      "physical": {
+        "sha256": "da56ff98a6504faff7f3bff73b9797a25c8b36cadd87d8a3be056379f785c673",
+        "size_bytes": 6724361
+      }
+    },
+    "v4_s0": {
+      "filename": "hnlo-train-v4-qwen3-s0-a1.tar.gz",
+      "inner_tar": {
+        "sha256": "bcaaa0b09dd664a39d0a1059d442e6eac2ed7352634e18dc0525926bb25e0dcc",
+        "size_bytes": 15312302
+      },
+      "manifest": {
+        "sha256": "036fe817a81b6942964a9c27f63f1be36c080dd8df4cd0549518d29422ca8162",
+        "size_bytes": 12035992
+      },
+      "physical": {
+        "sha256": "bcaaa0b09dd664a39d0a1059d442e6eac2ed7352634e18dc0525926bb25e0dcc",
+        "size_bytes": 15312302
+      }
+    },
+    "v4_s1": {
+      "filename": "hnlo-train-v4-qwen3-s1-a1.tar.gz",
+      "inner_tar": {
+        "sha256": "af4e05c3d8b63e552166a8f7eb671ae3ec4836fef32ec4e534b0563cc13017c2",
+        "size_bytes": 15328483
+      },
+      "manifest": {
+        "sha256": "e7f9e356e9643d607cb167cbc425b85450f535ebe76d2d368338fc2b6384f3f3",
+        "size_bytes": 12035992
+      },
+      "physical": {
+        "sha256": "af4e05c3d8b63e552166a8f7eb671ae3ec4836fef32ec4e534b0563cc13017c2",
+        "size_bytes": 15328483
+      }
+    },
+    "v4_s2": {
+      "filename": "Qwen3-Shard2-V4.zip",
+      "inner_tar": {
+        "sha256": "2dc356fcba9fe2ce5dfc4e3dc9a45286fe5382f574c02d38d7517580e38cd920",
+        "size_bytes": 12031765
+      },
+      "manifest": {
+        "sha256": "b5c5b3dfb6e9ad270174d364a7544ed93e4d47f8518e372ecdd106b862b33ae1",
+        "size_bytes": 9499470
+      },
+      "physical": {
+        "sha256": "e77199b0818c45e2a15be2815485493fa4a78d064f82288d497fd8d82ecd4f0d",
+        "size_bytes": 12618750
+      }
+    },
+    "v4_s3": {
+      "filename": "hnlo-train-v4-qwen3-s3-a1.tar.gz",
+      "inner_tar": {
+        "sha256": "07abe1551e51b9194dcd1a32b79a93940a435a6567b61275d887c6d0878a5273",
+        "size_bytes": 15298327
+      },
+      "manifest": {
+        "sha256": "6aa273860e54781b3eebf00308b236c702ee0b4ca2a3bc341472cea8e1f5055c",
+        "size_bytes": 12023213
+      },
+      "physical": {
+        "sha256": "07abe1551e51b9194dcd1a32b79a93940a435a6567b61275d887c6d0878a5273",
+        "size_bytes": 15298327
+      }
+    }
+  },
+  "benchmark": {
+    "path": "configs/analysis/full_train_benchmark.v1.json",
+    "sha256": "2afc5418f1c98b64521cc15cc5c2edd5b34cb46e1c8928370307cfa6aa2af940",
+    "size_bytes": 1895
+  },
+  "composite_config": {
+    "path": "configs/analysis/qwen3_full_train_composite.v1.json",
+    "sha256": "7e8002e3de962bb546f50839ddb0696f90e0712fe7dcb41508eae568b1e9947c",
+    "size_bytes": 8542
+  },
+  "composite_manifest_sha256": "7e7793073eb639a2d0bd22e84c11cd773be7fdb86e7e1f5f59e3baf0dd0c98de",
+  "decisions": {
+    "CT2-DEC-1": "Primary endpoint = Severe False-Safe Capture (GT Level01 predicted Level04 by focal Qwen3 Composite V1; TRAIN support 14/2609). Secondary = All False-Safe Capture (38/2609), precision@K, residual miss, workload, model-call cost. Report absolute counts and rare-support resolution floors.",
+    "CT2-DEC-2": "Keep K in {37, 188, 376} (+ 1133 raw-flag reference) and M in {4139, 4891, 6372}. Retrospective comparison anchor = (M_cap=6372, K=188). Dataset-independent M_cap grid locked at {3763, 4139, 4891, 5643, 6372, 6748, 8981} = N + {0, 10%N, 30%N, 50%N, eligible_n, eligible_n+10%N, 2*eligible_n}, always reporting both M_cap and actual_calls_used.",
+    "CT2-DEC-3": "Primary control = abstention-as-no-flag (inheriting screening-v1). Sensitivity = mandatory review + OVERLOAD sharing K, keeping INVALID in denominators and never treating INVALID as Normal, while strictly separating PEER_UNQUERIED_BY_BUDGET_POLICY from PEER_INVALID / PEER_MISSING.",
+    "CT2-DEC-4": "Local saved Qwen3 HNLO authorized on TRAIN after dual independent raw-trace audit PASS (3539 V4_ORIGINAL + 224 RECOVERY224: 100% step=7 bare prefix [4913,82,38618,8274,3252,4449,15], candidates [16..19], 0 nonfinite, raw==processed, global argmax==token, max diff <= 5.33e-15, including all 8/8 V4 HNLO>0 True Normal cases). Strictly separate V4_ORIGINAL and RECOVERY224; 0 cross-series pooling or score arithmetic; DEC-PA3-011 remains PROPOSED.",
+    "CT2-DEC-5": "Option C selected for CT2-M1: controlled retrospective algorithmic study on 3,763 TRAIN (EXPLORATORY_EXPOSED_TRAIN, PROVISIONAL_PRE_FINAL_ADMISSION). TEST 1,250 strictly closed. Candidate shortlist and V/TEST protocol routed to Owner after CT2-M1.",
+    "CT2-DEC-6": "CT3 focuses on review queue export (safeshift-ct3-review-queue-v1), provenance, evidence-state flags, and append-only hash-chained reviewer decision records; no human user study."
+  },
+  "eligible_n": 2609,
+  "model_call_caps": [
+    3763,
+    4139,
+    4891,
+    5643,
+    6372,
+    6748,
+    8981
+  ],
+  "planned_n": 3763,
+  "projection_members": {
+    "cohort": {
+      "sha256": "d3e01a7ada38bc3c68217bd19bfdfba055a27241b11732da8723243a17d39f35",
+      "size_bytes": 935125
+    },
+    "internvl35": {
+      "sha256": "af58fcb60c43bf689e3fbe74250e641f1645a0b4cee375bdf856e1aa14ff859e",
+      "size_bytes": 1305569
+    },
+    "minicpm": {
+      "sha256": "1e576b51eace6897ac14d8b81ff1fb745e8a745c294b051de5ebf87d07e53f90",
+      "size_bytes": 1579734
+    },
+    "qwen3": {
+      "sha256": "5dd2c9d042f822805c157088c1fc6b489e90c10374a28b66db79648b61864b3b",
+      "size_bytes": 1281172
+    }
+  },
+  "raw_audit": {
+    "path": "data/processed/thesis-ct2/ct2-m1-design/round2-neon-critique/NEON_AUDIT_OF_SOL.json",
+    "sha256": "a5c4c00a14d8e9a188234ce874d77b54db876a284d28bc3b9e415a6369a31a32",
+    "size_bytes": 76740
+  },
+  "raw_gate": {
+    "abs_tolerance": 1e-12,
+    "candidate_ids": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "mass_min": 0.999999,
+    "prefix_ids": [
+      4913,
+      82,
+      38618,
+      8274,
+      3252,
+      4449,
+      15
+    ],
+    "step": 7
+  },
+  "reference_review_caps": [
+    1133
+  ],
+  "result_status": "EXPLORATORY_EXPOSED_TRAIN",
+  "review_caps": [
+    37,
+    188,
+    376
+  ],
+  "schema": "safeshift-ct2-m1-evaluation-v1",
+  "screening": {
+    "path": "data/processed/thesis-ct2/screening-v1/screening.json",
+    "sha256": "b4b90d393bfe85b5cb5a56138214785482615790afe2040bc2821d0883719c4e",
+    "size_bytes": 3476315
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "series": {
+    "RECOVERY224": {
+      "eligible_n": 154,
+      "planned_n": 224
+    },
+    "V4_ORIGINAL": {
+      "eligible_n": 2455,
+      "planned_n": 3539
+    }
+  },
+  "sol_raw_audit": {
+    "path": "data/processed/thesis-ct2/ct2-m1-design/round1-sol/QWEN3_HNLO_LINEAGE_AUDIT.json",
+    "sha256": "097038fd24494c9d9fa80d74cc33f2cb341927b7017182a3a4c8a7b3eac5785a",
+    "size_bytes": 22342
+  },
+  "source_review_caps": {
+    "RECOVERY224": [
+      2,
+      11,
+      22
+    ],
+    "V4_ORIGINAL": [
+      35,
+      37,
+      177,
+      188,
+      354,
+      376
+    ]
+  },
+  "synthesis_sha256": "5596ac755116203c473c930cb5b1cb1a13bfe5426f3f12b70a8dd14217cff5d5",
+  "upstream_result_status": "PROVISIONAL_PRE_FINAL_ADMISSION"
+}

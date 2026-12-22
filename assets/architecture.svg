@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="424" viewBox="0 0 1100 424" role="img" aria-labelledby="t d">
+<title id="t">Two decisions, then a sealed queue</title><desc id="d">The focal model produces normal predictions. Acquisition consumes model calls. Ranking uses purchased signals. The sealed queue feeds Studio and retrospective scoring. Ground truth enters scoring only.</desc>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#326178"/></marker></defs>
+<rect width="1100" height="424" rx="16" fill="#f1f6f9"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#102940">
+<text x="32" y="45" font-weight="700" font-size="25">From a normal prediction to a review decision</text>
+<g fill="white" stroke="#b4ccd6" stroke-width="2">
+<rect x="32" y="82" width="212" height="135" rx="12"/><rect x="297" y="82" width="220" height="135" rx="12"/><rect x="570" y="82" width="220" height="135" rx="12"/>
+<rect x="843" y="82" width="225" height="135" rx="12" fill="#113149" stroke="#113149"/>
+<rect x="32" y="275" width="212" height="108" rx="12" stroke-dasharray="6 4"/><rect x="297" y="275" width="220" height="108" rx="12" fill="#fff6e8" stroke="#e9b461"/>
+<rect x="570" y="275" width="220" height="108" rx="12"/><rect x="843" y="275" width="225" height="108" rx="12"/>
+</g>
+<g font-size="18" text-anchor="middle">
+<g fill="#006e66" font-weight="700" font-size="16" letter-spacing="1.4"><text x="138" y="115">FOCAL MODEL</text><text x="407" y="115">CALL BUDGET M</text><text x="680" y="115">REVIEW CAP K</text><text x="955" y="115" fill="#73e4ca">SEALED QUEUE</text></g>
+<g font-weight="bold" font-size="21"><text x="138" y="156">Qwen3</text><text x="407" y="156">Acquire</text><text x="680" y="156">Rank</text><text x="955" y="156" fill="#fff">Freeze selection</text></g>
+<text x="138" y="190">Keep Level04</text><text x="407" y="190">Request peer labels</text><text x="680" y="190">Prioritize cases</text><text x="955" y="190" fill="#e0edf5">Record provenance</text>
+<g font-size="20" font-weight="bold"><text x="138" y="315">CT1 controls</text><text x="407" y="315">Ground truth</text><text x="680" y="315">Score capture</text><text x="955" y="315">CT3 Studio</text></g>
+<text x="138" y="349">Separate analysis</text><text x="407" y="349">Scoring only</text><text x="680" y="349">Retrospective</text><text x="955" y="349">Inspect evidence</text>
+</g></g>
+<g fill="none" stroke="#326178" stroke-width="2.5" marker-end="url(#a)"><path d="M244 150H289"/><path d="M517 150H562"/><path d="M790 150H835"/><path d="M955 217V268"/><path d="M955 242H680V268"/><path d="M517 332H562"/></g></svg>

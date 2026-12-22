@@ -1,0 +1,8 @@
+study,arm,n,valid,level01,level01_correct,hazards,false_safe,severe_false_safe,aux_failure,primary_status
+Pilot48,A,48,48,20,4,32,4,1,,
+Pilot48,E,48,45,20,6,32,9,4,,
+Pilot48,S,48,47,20,7,32,6,2,,
+Development80,A,80,80,20,7,40,2,0,,
+Development80,D,80,80,20,7,40,3,0,,
+Development80,AF,80,80,20,7,40,2,0,,
+Development80,P,80,80,20,7,40,2,0,73,FAIL

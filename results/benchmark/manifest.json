@@ -1,0 +1,12 @@
+{
+  "version": "Full-TRAIN V1 / Owner acceptance #225",
+  "upstream_commit": "ade132fcfbc049abcb7dd224d935104024f9c45b",
+  "scope": "EXPLORATORY_EXPOSED_TRAIN",
+  "limit": "Descriptive product comparison",
+  "documents_sha256": {
+    "docs/research/FULL_TRAIN_BENCHMARK_V1.md": "d63a060ea1b3819f8b578fa9c67a9c73b3ee34f5cd10c8d5fc840fd6b557c39c"
+  },
+  "tables_sha256": {
+    "metrics.csv": "c0c9239f8b18d24a3597f0e4f86aea64066c8fa3abdce26cbd8ded0c9473bb57"
+  }
+}

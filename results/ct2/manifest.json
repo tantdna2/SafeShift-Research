@@ -1,0 +1,47 @@
+{
+  "version": "Composite V1 r2 / #227",
+  "upstream_commit": "ade132fcfbc049abcb7dd224d935104024f9c45b",
+  "scope": "EXPLORATORY_EXPOSED_TRAIN",
+  "limit": "Retrospective capture only",
+  "documents_sha256": {
+    "docs/research/THESIS_CT2_COMPOSITE_RECALCULATION_20261216.md": "c9fbbb0c203ad8224791959498210743c120dbc84b6b074c7308c92789b39dde"
+  },
+  "tables_sha256": {
+    "auroc.csv": "132f14175bfad3230810b173b4c85ebf89a2f6803136ba40c966de31b0eb5a21",
+    "budgets.csv": "ae67f2e97b12b1523ea77bb577b03d274025c2fbba70b798676c46f03a4d7bad",
+    "curve.csv": "c8eddc7826f725746408842dd6cbbb0376e6d35134b1a26c5496d819c3d28c62",
+    "mechanism.csv": "de7e49689ebf5136d1b1d7462a0fd602f6f03cfe3008837901c32a543f0ce3e9"
+  },
+  "source_sha256": "7b939770786e9ac263fdd7c1c0c249ae4f752032663de9c2dc4042b02b2ad810",
+  "receipt_sha256": "c582f8fcad3e263bf2018a0db580c8dbd07e5614dc26ac03eb807cbc1321544b",
+  "derived_inputs_sha256": {
+    "tables/01_auroc_26_slices.csv": "47a4af76c8cd186e7a1ebf235fb61916cdb1a409957d67f74425d5670db3282d",
+    "tables/02_full_policy_grid_all_regimes_including_k1133.csv": "12d5313c5550a45f19d81d6299c97a67f3a4b8bd531d3391bf47daa3443aa69c",
+    "tables/07_seed20_distributions_282core_cells_including_k1133.csv": "966dea9ec866c803a78829203163b2e4b8f24948aca75e92c00dc0f2ca4ebc96",
+    "figures_vector_data/05b_dense_k1_to_376_curves.csv": "9514caeabee97ab8ef70d03ddfc3f576f791922430b7502dc0c2a23e3fb3e143",
+    "tables/03_six_fate_decomposition_55cells.csv": "d153a5e3982249a073bb263d4e913cc1487aab5c61bdba505ffb034e94eb0c4a"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "config_sha256": "8a31ca1ca55c0ead134a01525a3e86d182acc1f96053be08ce4b70b942b86d25"
+}

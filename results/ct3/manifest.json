@@ -1,0 +1,19 @@
+{
+  "version": "M1 and M2 V3 / #223",
+  "upstream_commit": "ade132fcfbc049abcb7dd224d935104024f9c45b",
+  "scope": "EXPLORATORY_EXPOSED_TRAIN",
+  "limit": "Historical engineering checks, no user study",
+  "documents_sha256": {
+    "docs/research/THESIS_CT3_M1_IMPLEMENTATION.md": "99be07c03fc6fa2da52ae2958b7f1e8a82ead88ced5b589f3230a9e10101aee1",
+    "docs/research/THESIS_CT3_M2_UI.md": "57919b990b3ae28c7c4d870166c2659128a037b3184341f69bfcda9b55b579cc",
+    "docs/research/SAFESHIFT_UI_UX_DESIGN_SYSTEM.md": "4253b5d52365d4dbc6e8d50f61e1453fa379f3ccbb2b4d46477031fdbdbcec58"
+  },
+  "tables_sha256": {
+    "verification.csv": "8d018ff64f2371f1807b71eb450c0b56caef70069ed9dfd7e4b006c960c6e1cf"
+  },
+  "studio_source": "998eb88e9732dcfbfd8531af28db49d96aa4869b",
+  "bundles_sha256": {
+    "demo/overload.html": "7267240940f948e5752991838b2f2652d8d8239ac2397eed6b8933b5a25d50f1",
+    "demo/studio.html": "2b71fc198c8576b456dd4202a6032bced531bbaa862732a4efb4fe69f81131fe"
+  }
+}
