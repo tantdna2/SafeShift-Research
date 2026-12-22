@@ -135,6 +135,14 @@ def verify():
     h3 = index["online_cascade_ivl_l12_to_mc__l12_consensus_first", 6748, 37]
     require(float(h3["m_used_mean"]) == 6513 and float(h3["k_used_mean"]) == 37
             and "6,748" in experiments and "6,513" in experiments, "H3 actual consumption")
+    direct = index["unified_hnlo_only", 3763, 188]
+    require(all(float(direct["m_used_" + stat]) == 3763 for stat in ("min", "mean", "max"))
+            and float(direct["k_used_mean"]) == 188
+            and list(map(int, direct["severe_per_seed"].split(","))) == [4] * 20
+            and float(curve[187]["unified_hnlo_only_m3763_severe_mean"]) == 4,
+            "HNLO-Only cost and capture")
+    require("Unified HNLO-Only" in readme and "M_cap = M_used = 3,763" in readme
+            and "K = 188" in readme and "4/14 severe misses" in readme, "HNLO-Only summary")
     studio = records("ct3/verification.csv")
     require(studio[0]["fixture"] == "H1 anchor" and studio[0]["passed"] == "188"
             and "188-entry H1 anchor" in readme, "Studio anchor")

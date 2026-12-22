@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "safeshift-research"
-version = "0.1.0rc2"
+version = "0.1.0rc3"
 description = "CPU tools for studying missed hazards in industrial inspection images"
 readme = "README.md"
 requires-python = ">=3.11"

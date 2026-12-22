@@ -16,7 +16,7 @@ The held-out TEST split remains closed. **Capture** counts missed hazards select
 
 We compared model errors, tested prompt changes (CT1), and studied how to select cases under two budgets (CT2). Studio (CT3) makes the selection traceable.
 
-![Model calls and queue capacity limit selection. Ground truth enters after the queue is sealed. Human decisions were not measured.](assets/architecture.svg)
+![Policies can rank directly or request peer labels within budget M. Queue capacity K limits selection. Ground truth enters after the queue is sealed. Human decisions were not measured.](assets/architecture.svg)
 
 ### Benchmark · Accuracy hides different failure modes
 
@@ -58,6 +58,8 @@ Of 2,609 cases Qwen3 classified as normal, 38 were hazards and 14 were severe. W
 | Hash + severity | 2.40 | 5.50 |
 | Unified H2 | 0.00 | 10.00 |
 | H3 consensus first | 2.90 | 5.20 |
+
+**Without additional model calls**, Unified HNLO-Only ranks the focal predictions directly. At `M_cap = M_used = 3,763` and `K = 188`, it queued **4/14 severe misses** on every seed. The table above uses a larger call budget.
 
 ![Mean severe misses queued out of 14, K from 1 through 376. Unified H2 trails hash at 37 and leads at 188 under the same call budget.](assets/figures/capture.svg)
 

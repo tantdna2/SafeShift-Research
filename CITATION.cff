@@ -4,7 +4,7 @@ title: "SafeShift Research"
 type: software
 authors:
   - name: "SafeShift project"
-version: "0.1.0rc2"
+version: "0.1.0rc3"
 abstract: "Budgeted review of industrial inspections classified as normal by a vision–language model."
 keywords:
   - selective prediction

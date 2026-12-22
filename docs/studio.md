@@ -9,7 +9,7 @@ The interface retains the Vietnamese labels and Design System v2.0 of the accept
 | Writable synthetic session | Omit `--readonly` | Session artifacts stay under the checkout. |
 
 1. Open [v11](../demo/studio.html) locally. Start in **Tổng quan** to inspect capacity.
-2. Switch to **Hàng đợi** to inspect rank and case details. Check **Nhật ký** and **Nguồn gốc** to distinguish review events from source evidence.
+2. Switch to **Hàng đợi** to inspect rank and case details. Check **Nhật ký** and **Kiểm chứng** to distinguish review events from source evidence.
 3. Compare the [overload preset](../demo/overload.html). Observe which work remains outside capacity. The offline HTML is a self-contained snapshot with client-side interactions.
 
 ![Synthetic queue in the offline Studio](../assets/studio/queue.png)

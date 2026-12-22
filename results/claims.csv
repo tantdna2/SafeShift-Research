@@ -1,9 +1,9 @@
 id,evidence,locator,thesis,limit
-B1,benchmark/metrics.csv,all four rows,5.1,Products differ in decoding and parsing
-C1,ct1/outcomes.csv,Pilot48 and Development80,5.4 and 5.5,Exploratory subsets
-C1-MEM,ct1/runtime.csv,v10 and v13,5.2.2,No paired memory comparison
-C2-A,ct2/auroc.csv,full_train_hazard_vs_normal and eligible_E2609,5.3,Record-level iid reference only
-C2-K,ct2/budgets.csv,4891 calls and 37 or 188 slots,5.6,20 seeds on one exposed cohort
-C2-Q,ct2/mechanism.csv,unified_hnlo_acq_internvl_severity at M=4891,5.3.1,Flags precede sealed queue selection
+B1,benchmark/metrics.csv,all four rows,Section 5.1 / Table 5.1,Products differ in decoding and parsing
+C1,ct1/outcomes.csv,Pilot48 and Development80,Section 5.2 / Tables 5.4 and 5.5,Exploratory subsets
+C1-MEM,ct1/runtime.csv,v10 and v13,Section 5.2.2 / Table 5.5D,No paired memory comparison
+C2-A,ct2/auroc.csv,full_train_hazard_vs_normal and eligible_E2609,Sections 5.1.1 and 5.3.2,Record-level iid reference only
+C2-K,ct2/budgets.csv,3763 calls at K=188 and 4891 calls at K=37 or 188,Section 5.3.1 / Table 5.6,20 seeds on one exposed cohort
+C2-Q,ct2/mechanism.csv,unified_hnlo_acq_internvl_severity at M=4891,Section 5.3.2 / Figure 5.3,Flags precede sealed queue selection
 C2-C,ct2/curve.csv,K=1..376,Figure 5.2,"Mean counts, no user outcomes"
-C3,ct3/verification.csv,M1 and M2 V3,5.12,Functional verification only
+C3,ct3/verification.csv,M1 and M2 V3,Section 5.5 / Table 5.12,Functional verification only

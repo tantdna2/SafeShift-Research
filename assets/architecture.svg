@@ -1,11 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="488" viewBox="0 0 960 488" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="548" viewBox="0 0 960 548" role="img" aria-labelledby="title desc">
 <title id="title">How SafeShift selects cases for review</title>
-<desc id="desc">The focal model predicts normal. The call budget limits additional opinions. Ranking selects up to K cases. A sealed queue supports scoring against ground truth and audit in Studio. Human decisions were not measured.</desc>
+<desc id="desc">The focal model predicts normal. Peer calls are optional and depend on the policy and total call budget M. HNLO-Only ranks cases directly without further model calls. Ranking selects up to K cases. A sealed queue supports scoring against ground truth and audit in Studio. Human decisions were not measured.</desc>
 <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7" fill="#326178"/></marker></defs>
-<rect width="960" height="488" rx="16" fill="#f1f6f9"/>
+<rect width="960" height="548" rx="16" fill="#f1f6f9"/>
 <g font-family="Segoe UI, Arial, sans-serif" fill="#102940">
 <text x="28" y="44" font-weight="700" font-size="28">Selecting cases for review</text>
 <text x="930" y="43" text-anchor="end" fill="#34586b" font-size="19">CT2 · Budgeted queue</text>
+<path d="M162 134V91H798V126" fill="none" stroke="#326178" stroke-width="3" stroke-dasharray="8 5" marker-end="url(#arrow)"/>
+<rect x="252" y="72" width="456" height="38" rx="10" fill="#e0f3ee"/>
+<text x="480" y="98" text-anchor="middle" fill="#00695f" font-size="20" font-weight="700">HNLO-Only · Rank directly with no peer calls</text>
+<g transform="translate(0 60)">
 <g fill="white" stroke="#b4ccd6" stroke-width="2">
 <rect x="28" y="74" width="268" height="130" rx="12"/>
 <rect x="346" y="74" width="268" height="130" rx="12"/>
@@ -22,13 +26,13 @@
 <text x="162" y="106">FOCAL MODEL</text><text x="480" y="106">CALL LIMIT M</text><text x="798" y="106" fill="#73e4ca">QUEUE LIMIT K</text>
 </g>
 <g font-size="23" font-weight="700">
-<text x="162" y="145">Qwen3</text><text x="480" y="145">Get peer labels</text><text x="798" y="145" fill="white">Rank and seal</text>
+<text x="162" y="145">Qwen3</text><text x="480" y="145">Optional peer calls</text><text x="798" y="145" fill="white">Rank and seal</text>
 <text x="162" y="314">Ground truth</text><text x="480" y="314">Score capture</text><text x="798" y="314">CT3 Studio</text>
 </g>
-<text x="162" y="179">Keep predicted normals</text><text x="480" y="179">Count all model calls</text><text x="798" y="179" fill="#e0edf5">Select up to K cases</text>
+<text x="162" y="179">Keep predicted normals</text><text x="480" y="179">If policy and M allow</text><text x="798" y="179" fill="#e0edf5">Select up to K cases</text>
 <text x="162" y="349">After selection only</text><text x="480" y="349">Count queued misses</text><text x="798" y="349">Inspect the audit trail</text>
 </g>
 <path d="M28 411H932" stroke="#819ba8" stroke-width="2" stroke-dasharray="6 6"/>
 <text x="28" y="455" font-weight="700" font-size="21">Outside the study</text>
 <text x="262" y="455" font-size="21">Human decisions, corrections and time spent reviewing</text>
-</g></svg>
+</g></g></svg>

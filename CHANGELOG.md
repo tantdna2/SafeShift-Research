@@ -1,5 +1,12 @@
 # Changes
 
+## 0.1.0rc3 · audit remediation
+
+- Checked all eight thesis references against FINAL-RELEASE-R03 and distinguished sections, tables and figures.
+- Showed the direct ranking path alongside optional peer calls and documented Unified HNLO-Only at 3,763 calls.
+- Corrected the Studio verification tab name to Kiểm chứng.
+- Included both HEAD and main in the local Git bundle for automatic checkout.
+
 ## 0.1.0rc2 · local review
 
 - Separated selection, retrospective scoring and unmeasured human decisions in the diagram.
