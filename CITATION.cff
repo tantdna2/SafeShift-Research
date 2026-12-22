@@ -1,12 +1,31 @@
 cff-version: 1.2.0
-message: "Local review candidate. Confirm scholarly attribution with the project owner before citation."
+message: "Cite the thesis for the research. For this software showcase, include the version and repository URL."
 title: "SafeShift Research"
 type: software
 authors:
-  - name: "SafeShift project"
-version: "0.1.0rc3"
+  - family-names: "Trần"
+    given-names: "Quốc Đạt"
+  - family-names: "Nguyễn"
+    given-names: "Anh Tấn"
+version: "0.1.0"
+repository-code: "https://github.com/tantdna2/SafeShift-Research"
 abstract: "Budgeted review of industrial inspections classified as normal by a vision–language model."
 keywords:
   - selective prediction
   - industrial inspection
   - human review
+preferred-citation:
+  type: thesis
+  thesis-type: "Bachelor's thesis"
+  authors:
+    - family-names: "Trần"
+      given-names: "Quốc Đạt"
+    - family-names: "Nguyễn"
+      given-names: "Anh Tấn"
+  title: "SafeShift: Phối hợp mô hình thị giác–ngôn ngữ trong sàng lọc nguy cơ bị bỏ sót từ ảnh tuần tra công nghiệp"
+  institution:
+    name: "Trường Đại học Khoa học Tự nhiên"
+  department: "Khoa Toán - Tin học"
+  year: 2027
+  languages:
+    - vi

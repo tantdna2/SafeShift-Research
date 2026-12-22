@@ -8,8 +8,9 @@
   "thesis_sha256": "638db567abf24e5910dbe08a235eef360c15e3df0e8da5d4f08a7fda93325d53",
   "files_sha256": {
     ".github/workflows/ci.yml": "9a20a724578fcd422d3b23e8d8ebc649e91952ffbfb7389c1981cbccad1390aa",
-    "CHANGELOG.md": "90aa65a4383e7f837412b2a78491675c9d5237dc240e7183cfd838eeb82abb5b",
-    "CITATION.cff": "1a0230c5577e8ee393d0acef2fa1edd993f996678894d951b89c4198b1ca841d",
+    "CHANGELOG.md": "0cd019b392901caf9b15d3811ab771fb60c7bfbe75b68f8464095a8cfaae3e11",
+    "CITATION.cff": "838497da734eb66c7e86878c75a9df8cac1a294eab28da508fe7f32caabbb59c",
+    "COPYRIGHT.md": "dabd71887fd100742e3dd0e27cf30a3ea092b457b37ca3aac9722d9dc45249a9",
     "README.md": "50c4a00498297ad15950e6f864e3290f94b2b893ffbd57102c140c83095a551d",
     "SECURITY.md": "2bac7e6deaa47140bd69ff375c8370db338cd48477a8ad062f3f97866f9c2f70",
     "assets/architecture.svg": "b21a8bf82bec5b745695b4d7a5a33b2efd5fe8ce76acea168aa6d0c079ee593a",
@@ -28,7 +29,7 @@
     "docs/studio.md": "b7524bcf2c9f090255b7ff6bd352bff8a215e9b012aa10fdc3db3004b9c930bb",
     "examples/unified_queue.py": "ab605aa49023483aa7fd024c1fe34d251e06b9098ee6f97a0d7a87a3ba6d2cd5",
     "notebooks/README.md": "1ad0d8ebb837e80324f970aeb3747bb88f2a3089750667893f73b3290c508821",
-    "pyproject.toml": "c6eca7a37e155f59332b3c115de772e4e97347bda10a53583e2ea8574822c2e0",
+    "pyproject.toml": "7a861f49cde5993cc83af51160a80f76b47c070bbb3cd433310924e76e6a212a",
     "results/benchmark/manifest.json": "b847d26a95d22301d7179ebeb544c72b6f6354210f81a6784271abc2ba716e78",
     "results/claims.csv": "a50de7c576adc571038007b29ec3a13ecd69716471da77aae845452a5f5a6337",
     "results/ct1/manifest.json": "729222c3ba7e1f2ef21c1c3e4a0296c20463b2384f46c06be8e7cf579f18e255",
@@ -334,5 +335,5 @@
       "local_sha256": "25cc8ffee8e1a9e41701a5c1d9bb80b843183c81c795f789a72190595bf5ade3"
     }
   ],
-  "version": "0.1.0rc3"
+  "version": "0.1.0"
 }

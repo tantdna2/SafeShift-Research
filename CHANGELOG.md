@@ -1,5 +1,11 @@
 # Changes
 
+## 0.1.0 · Research showcase
+
+- Added the confirmed authors and thesis citation in [CITATION.cff](CITATION.cff).
+- Recorded the showcase terms in [COPYRIGHT.md](COPYRIGHT.md). No open-source license is granted.
+- Preserved the reviewed 0.1.0rc3 README, scientific code, configurations, results and Studio files. The candidate wording in that README refers to the review snapshot.
+
 ## 0.1.0rc3 · audit remediation
 
 - Checked all eight thesis references against FINAL-RELEASE-R03 and distinguished sections, tables and figures.
